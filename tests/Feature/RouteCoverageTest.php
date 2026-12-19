@@ -1,0 +1,116 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Booking;
+use App\Models\InventoryItem;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class RouteCoverageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+    }
+
+    public function test_public_pages_and_all_search_modes_render(): void
+    {
+        foreach ([
+            '/', '/Home', '/countries', '/flights', '/hotels', '/trains', '/buses',
+            '/experiences', '/offers', '/premium', '/visa', '/tokyo', '/holidays/japan',
+            '/explore', '/world', '/support', '/login', '/register', '/my-trips',
+        ] as $path) {
+            $this->get($path)->assertOk();
+        }
+
+        foreach (['india', 'japan', 'france', 'switzerland', 'indonesia'] as $country) {
+            $this->get('/country/'.$country)->assertOk();
+        }
+
+        foreach (['india', 'japan', 'indonesia', 'switzerland'] as $destination) {
+            $this->get('/destinations/'.$destination)->assertOk();
+        }
+
+        foreach ([
+            'flight' => ['origin' => 'Delhi', 'destination' => 'Goa'],
+            'hotel' => ['destination' => 'Bali'],
+            'package' => ['destination' => 'Japan'],
+            'train' => ['origin' => 'Mumbai', 'destination' => 'Delhi'],
+            'bus' => ['origin' => 'Delhi', 'destination' => 'Manali'],
+            'experience' => ['destination' => 'Bali'],
+            'transfer' => ['destination' => 'Dubai'],
+        ] as $type => $route) {
+            $this->get('/search?'.http_build_query(['type' => $type] + $route))
+                ->assertOk()
+                ->assertSee('Search');
+        }
+    }
+
+    public function test_booking_detail_routes_render_for_every_inventory_type(): void
+    {
+        foreach (['flight', 'hotel', 'train', 'bus', 'experience', 'package', 'transfer'] as $type) {
+            $item = InventoryItem::where('type', $type)->firstOrFail();
+            $this->get('/book/'.$item->id)->assertOk()->assertSee($item->title);
+            $this->get('/book/'.$item->id.'/checkout')->assertOk()->assertSee($item->title);
+
+            if ($type === 'flight') {
+                $this->get('/book/'.$item->id.'/seats')->assertOk()->assertSee('Select Your Seat');
+            }
+
+            if ($type === 'hotel') {
+                $this->get('/book/'.$item->id.'/tour')->assertOk()->assertSee('Walkthrough');
+            }
+        }
+    }
+
+    public function test_booking_planner_auth_and_enquiry_actions_complete(): void
+    {
+        Storage::fake('local');
+
+        $this->get('/account')->assertRedirect('/login');
+
+        $this->post('/planner', [
+            'destination' => 'Japan', 'days' => 3, 'budget' => 50000, 'pace' => 'balanced',
+        ])->assertRedirect();
+        $planUrl = url()->previous();
+        $planPath = parse_url(session()->previousUrl() ?? $planUrl, PHP_URL_PATH);
+        $this->assertNotEmpty($planPath);
+
+        $flight = InventoryItem::where('type', 'flight')->firstOrFail();
+        $departure = today()->addDays(14)->toDateString();
+        $this->post('/book/'.$flight->id, [
+            'contact_name' => 'Route Test', 'contact_email' => 'route@example.test',
+            'departure' => $departure, 'travellers' => 1, 'traveller_names' => ['Route Test'],
+            'payment_method' => 'pay_later', 'terms' => '1',
+        ])->assertRedirect();
+        $booking = Booking::latest('id')->firstOrFail();
+        $this->get('/confirmation/'.$booking->reference)->assertOk()->assertSee($booking->reference);
+        $this->get('/my-trips')->assertOk()->assertSee($booking->reference);
+        $this->patch('/bookings/'.$booking->id.'/cancel')->assertRedirect();
+        $this->assertSame('cancelled', $booking->fresh()->status);
+
+        $this->post('/requests', [
+            'email' => 'route@example.test', 'subject' => 'Route coverage', 'message' => 'Test request',
+        ])->assertSessionHas('status', 'Request saved locally. No email was sent.');
+
+        $this->post('/register', [
+            'name' => 'Route User', 'email' => 'route-user@example.test',
+            'password' => 'test-password-123', 'password_confirmation' => 'test-password-123',
+        ])->assertRedirect('/');
+        $this->get('/account')->assertOk();
+        $this->patch('/account', [
+            'name' => 'Updated Route User', 'email' => 'route-user@example.test',
+            'current_password' => 'test-password-123',
+        ])->assertRedirect();
+        $this->post('/logout')->assertRedirect('/');
+        $this->post('/login', [
+            'email' => 'route-user@example.test', 'password' => 'test-password-123',
+        ])->assertRedirect('/');
+    }
+}

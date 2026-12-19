@@ -1,6 +1,6 @@
 @extends('layouts.voy')
 @section('hero')
-<x-pano title="Tokyo" photo="tokyoblue" tag="Countries　›　Japan　›　Tokyo" desc="A dynamic city where traditional culture meets futuristic skylines, vibrant shopping and world-class cuisine."><x-slot:actions><div class="vrow"><a class="vbtn orange" href="#cityplan">Plan Tokyo Trip →</a><button class="vbtn ghost" data-preview="japan">▶ Watch City Guide</button></div></x-slot:actions></x-pano>
+<x-pano title="Tokyo" photo="tokyoblue" tag="Countries　›　Japan　›　Tokyo" desc="A dynamic city where traditional culture meets futuristic skylines, vibrant shopping and world-class cuisine."><x-slot:actions><div class="vrow"><a class="vbtn" href="#cityplan">Plan Tokyo Trip →</a><button class="vbtn ghost" data-preview="japan">▶ Watch City Guide</button></div></x-slot:actions></x-pano>
 @endsection
 @section('content')
 <div class="vtabs"><a href="/country/japan">Japan</a><a href="#cityplan">Overview</a><a href="#things">Things to Do</a><a href="#districts">Neighborhoods</a><a href="#stays">Stays</a><a href="#trips">Day Trips</a><button data-heart="Tokyo">♡</button><button data-share>Share</button></div>

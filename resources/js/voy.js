@@ -201,6 +201,7 @@ function filterBy(name){
  renderOfferCarousel()
 }
 all('[data-filterby]').forEach(b=>b.onclick=()=>filterBy(b.dataset.filterby))
+if(all('[data-filterby]').length)filterBy(all('[data-filterby]')[0].dataset.filterby)
 let featured=1
 for(const b of all('[data-category],[data-step]'))b.onclick=()=>{
  const items=all('[data-feature]')

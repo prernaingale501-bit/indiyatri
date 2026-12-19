@@ -46,7 +46,7 @@ if($key==='india'){
 'france'=>['Landmark'=>'Heritage','Flower2'=>'Culture','Trees'=>'Nature','Utensils'=>'Food','Palmtree'=>'Beaches'],
 'japan'=>['Landmark'=>'Culture','Mountain'=>'Nature','Flower2'=>'Sakura','Utensils'=>'Food','Soup'=>'Onsen'],
 default=>['Mountain'=>'Mountains','Waves'=>'Lakes','TrainFront'=>'Trains','Building2'=>'Cities','Snowflake'=>'Snow']})
-<div class="vrow nation-icons">@foreach($interests as $symbol=>$label)<span><x-glyph :name="$symbol"/>{{ $label }}</span>@endforeach</div><br><div class="vrow"><a class="vbtn orange" href="/planner?destination={{ $place }}">Plan Your Trip →</a><button class="vbtn ghost" data-show="{{ $photo }}">▶ Watch Experience</button></div></x-slot:actions>
+<div class="vrow nation-icons">@foreach($interests as $symbol=>$label)<span><x-glyph :name="$symbol"/>{{ $label }}</span>@endforeach</div><br><div class="vrow"><a class="vbtn" href="/planner?destination={{ $place }}">Plan Your Trip →</a><button class="vbtn ghost" data-show="{{ $photo }}">▶ Watch Experience</button></div></x-slot:actions>
 <div class="vscene"><div><canvas tabindex="0" data-model="{{ $place }}" aria-label="Rotate {{ $place }}"></canvas></div>
 @php($layout=match($key){'india'=>[[19,17],[65,35],[9,34],[3,58],[44,81]],'france'=>[[52,11],[15,64],[4,30],[40,78],[52,41]],'indonesia'=>[[33,72],[0,45],[5,68],[52,45],[64,74]],'switzerland'=>[[51,18],[10,32],[48,50],[19,67]],default=>[[58,48],[12,39],[22,72],[56,10]]})
 @foreach($cards as $card)<a data-info="{{ $card[0] }}" class="vpin" href="{{ $card[2] }}" style="--x:{{ $layout[$loop->index][0] }}%;--y:{{ $layout[$loop->index][1] }}%">@if(in_array($key,['india','france']))<img src="/images/{{ $card[1] }}" alt="">@endif{{ $card[0] }}</a>@endforeach

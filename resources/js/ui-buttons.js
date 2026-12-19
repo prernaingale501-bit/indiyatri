@@ -1,5 +1,5 @@
 const BUTTON_SELECTOR='button:not(.dropdown-toggle):not(.dropdown-item),a.vbtn,a.button,a.btn,a[role="button"],.home-hero-actions a,.go a'
-const CONTROL_GROUPS='.dropdown-menu,.vtabs,.trip-tabs,.service-tabs,.nav-tabs,.nav-pills,.pagination,.world-tools,.map-buttons,.ground-tools,.switch,.vlandnav,.tower,.jet-classes,.seat-map,.vrows,.flight-tools,.modes'
+const CONTROL_GROUPS='.dropdown-menu,.vtabs,.trip-tabs,.service-tabs,.nav-tabs,.nav-pills,.pagination,.world-tools,.map-buttons,.ground-tools,.jet-stage,.sleeper-scene,.switch,.vlandnav,.vland .vstack,.vzoom,.stay-scenes,.offer-carousel-controls,.hotel-photos,.vroom,.stage,.tower,.jet-classes,.seat-map,.vrows,.flight-tools,.modes'
 const CONTROL_BUTTONS='[role="option"],[data-berth],[data-preview-seat],[data-marker],[data-land-step],[data-method],[data-region],[data-letter],[data-zoom],[data-spin],[data-globe],[data-mapzoom],[data-focus-seat]'
 const TAB_SELECTOR='.vtabs:not(#week)>a:not([data-letter]),.vtabs:not(#week)>button:not([data-letter]),.service-tabs>a,.service-tabs>button,.trip-tabs>a,.trip-tabs>button,.nav-tabs>.nav-link,.nav-pills>.nav-link,.asia-tabs>a,.subnav>a,button[data-kind]:not([data-code]),[role="tab"]'
 const ICONS={

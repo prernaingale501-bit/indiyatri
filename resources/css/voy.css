@@ -45,7 +45,7 @@
 .vcopy .vrow{justify-content:flex-start;flex-wrap:wrap}
 .vpano+main{position:relative;margin-top:-3.2vw}
 .vy .vbtn,.vy .button,.vy .vactive,.vy .vtabs .vactive{display:inline-flex;align-items:center;justify-content:center;gap:.6em;color:white;background:linear-gradient(170deg,#00c7cf,#008797 50%,#005268);padding:.78em 1.6em;border-radius:3em;font-weight:800;box-shadow:0 3px 9px #00374d24;border:1px solid #ffffff67;text-shadow:none;line-height:1.25;text-align:center}
-.vy .orange{background:linear-gradient(#ff9e27,#ff6300,#e54d00)}
+.vy .orange{background:var(--iy-button-background);color:#fff}
 .vy .ghost{border:1px solid;background:#00213e66}
 .vy .pale,.vy .vtabs>*:hover{background:linear-gradient(145deg,#e2fbff,#9decef);color:#003848}
 .vgrid,.vsplit,.vstack{display:grid;gap:var(--gap)}
@@ -104,7 +104,7 @@
 .vphoto{aspect-ratio:1.15}.vphoto span{font-size:11px}.vpic{height:140px}.vbanner{padding:2em 1em}.vcoupon{grid-column:1/-1}.vcoupon img{max-height:105px}
 .vy h2 a{float:none;display:block;margin-top:.6em}
 }
-.vy .vresults .fare{padding:.7em;gap:1em;margin-bottom:.8em}.vy .fare img{border-radius:.8em;height:9em;object-position:75% center}.vy .fare h3{margin:.2em 0}.vy .fare [data-heart]{float:right}.vy .fare .button{margin:.3em 0;padding:.65em 1.3em}.vy .fare.airline .button{background:linear-gradient(orange,orangered)}
+.vy .vresults .fare{padding:.7em;gap:1em;margin-bottom:.8em}.vy .fare img{border-radius:.8em;height:9em;object-position:75% center}.vy .fare h3{margin:.2em 0}.vy .fare [data-heart]{float:right}.vy .fare .button{margin:.3em 0;padding:.65em 1.3em}.vy .fare.airline .button{background:var(--iy-button-background);color:#fff}
 .vy .filters label{margin:.8em 0;font-weight:500}.vy .filters h4{font-weight:800;margin:1em 0}.vy .filters{font-size:.97em}.vy .schedule{margin:.35em 0}.vy .stay-map{height:42vw;min-height:410px}.vy .vresults aside:last-child{position:sticky;top:8px}.vy .vresults .vtabs{justify-content:flex-start}.vy #week a{padding:.45em;display:block;text-align:center}
 .vy .vresults .fare img[src*="hero"]{width:24%}
 @media(max-width:950px){.vy .vresults{grid-template-columns:1fr}.vy .vresults .filters{max-height:190px;overflow:auto}.vy .vresults aside:last-child{grid-row:2;position:relative}.vy .vresults .fare{flex-wrap:wrap}.vy .vresults .fare img{width:100%}}
@@ -383,7 +383,7 @@ aside .compact-jet output{top:54px}
  .vy .vpano:has(+main [data-bali]) .vcopy small{font-size:.78em}
  .vy main:has([data-bali]) .vq{padding:.65em 1.2em}
  .vy main:has([data-bali]) .vq label{padding:.15em .5em;border:0;border-right:1px solid #bcd3de}
- .vy main:has([data-bali]) .vq .vbtn{background:linear-gradient(#ff9323,#f34b00);border-radius:4em}
+ .vy main:has([data-bali]) .vq .vbtn{background:var(--iy-button-background);border-radius:4em}
  .vy main:has([data-bali]) .vtabs:has([data-list]){margin:.65em 0;padding:.24em}
  .vy main:has([data-bali]) .vtabs:has([data-list]) button{padding:.28em 2em}
  .vy .vresults[data-results=hotel]{margin-top:.65em!important;font-size:clamp(12px,.93vw,16px)}
@@ -670,7 +670,7 @@ aside .compact-jet output{top:54px}
 .ground-stage:fullscreen .ground-tools{right:50%;transform:translateX(50%);bottom:5%;white-space:nowrap}
 .vy .other-ride{padding:.6em 1em;margin:.6em 0;flex-wrap:wrap}
 .other-ride img.vpic{width:7em;height:4em}
-.vy .other-ride .vbtn{background:linear-gradient(#ff9626,#ef4800)}
+.vy .other-ride .vbtn{background:var(--iy-button-background);color:#fff}
 .vy .vbeds{padding:.65em .5em;border:3px double #80a7bf;border-radius:1em;background:linear-gradient(90deg,#c9deee,#fff 12%,#fff 88%,#c9deee);box-shadow:inset 0 1px 6px #00275636}
 .vy .vbeds input:disabled+span{background:#ffd6d9;color:#763238;border-color:#efc1c1}
 .vy .vbeds span{font-weight:800;padding:.68em 0}
@@ -985,7 +985,7 @@ body.home-globe .world-home-query #book.vq>.vrow>.vbtn{flex:1.05 1 0;min-height:
 .vy .vq{padding:8px 12px;border-radius:18px}
 .vq .vtabs{margin-bottom:7px;padding-bottom:5px}
 .vq .vrow{align-items:stretch;gap:7px}
-.vq .vrow>label,.vq .vrow>.vbtn{box-sizing:border-box;min-height:50px}
+.vq .vrow>label,.vq .vrow>.vbtn{box-sizing:border-box;min-height:var(--search-control-height,56px)}
 .vq .vrow>label{padding:6px 10px}
 .vq .vrow>.vbtn{justify-content:center;padding:8px 12px}
 body.home-globe .world-home-query #book.vq>.vrow label{min-height:50px;padding:6px 10px}
@@ -1028,12 +1028,16 @@ body.vy:is([data-screen="country"],[data-screen="planner"]) #info>button.vbanner
 @media(max-width:480px){.vy[data-screen=offers] .offer-carousel{--offer-visible:1}.vy[data-screen=offers] .offer-carousel-track>[data-section]{flex-basis:100%}}
 
 /* Align premium search and quote actions to the height of their form controls. */
+.vy{--search-control-height:56px}
+.vy .vq .vrow>label,.vy .vq .vrow>.vbtn{height:var(--search-control-height);min-height:var(--search-control-height)}
 .vy .voyage-search-panel{grid-template-columns:minmax(130px,1.3fr) minmax(112px,1fr) minmax(86px,.85fr) minmax(145px,1.35fr);align-items:stretch}
 .vy .voyage-search-panel>label{display:flex;flex-direction:column;justify-content:flex-end}
-.vy .voyage-search-panel :is(input,select){height:3.8em;min-height:3.8em;box-sizing:border-box;margin:.35em 0 0}
-.vy .voyage-search-panel .bootstrap-select-control{height:3.8em;min-height:3.8em;box-sizing:border-box;margin:.35em 0 0}
+.vy .voyage-search-panel :is(input,select){height:var(--search-control-height);min-height:var(--search-control-height);box-sizing:border-box;margin:.35em 0 0}
+.vy .voyage-search-panel .bootstrap-select-control{height:var(--search-control-height);min-height:var(--search-control-height);box-sizing:border-box;margin:.35em 0 0}
 .vy .voyage-search-panel .bootstrap-select-toggle{height:100%;min-height:100%;box-sizing:border-box;margin:0;padding:.68em;font-family:inherit;font-size:1em;font-weight:700;line-height:1.35}
-.vy .voyage-search-panel>.vbtn{height:3.8em;min-height:3.8em;box-sizing:border-box;align-self:end;justify-content:center;margin:.35em 0 0;padding:.5em .8em;line-height:1.2}
+.vy .voyage-search-panel>.vbtn{height:var(--search-control-height);min-height:var(--search-control-height);box-sizing:border-box;align-self:end;justify-content:center;margin:.35em 0 0;padding:.5em .8em;line-height:1.2}
+.vy .visa-check-form .bootstrap-select-control,.vy .visa-check-form .bootstrap-select-toggle{height:var(--search-control-height);min-height:var(--search-control-height);box-sizing:border-box}
+.vy .visa-check-form>.vbtn{height:var(--search-control-height);min-height:var(--search-control-height);box-sizing:border-box;align-self:end;justify-content:center;margin:.35em 0 0;padding:.5em .8em}
 .vy[data-screen=experiences] .experience-category-grid{grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch}
 .vy[data-screen=experiences] .experience-category-tile,
 .vy[data-screen=experiences] .experience-category-tile.iy-button{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:.65em;width:100%;min-width:0;min-height:0;height:100%;padding:.75em!important;border:1px solid #c9e5f7!important;border-radius:1.1em!important;background:linear-gradient(150deg,#fff,#f1f8ff)!important;color:#070d31!important;box-shadow:0 5px 15px #0a66a01c!important;text-align:center;white-space:normal;overflow:hidden}
@@ -1059,6 +1063,13 @@ body.vy:is([data-screen="country"],[data-screen="planner"]) #info>button.vbanner
 }
 @media(max-width:600px){.vy .voyage-search-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.vy .voyage-search-panel>.vbtn{grid-column:1/-1}}
 @media(max-width:480px){.vy .voyage-search-panel{grid-template-columns:1fr}}
+@media(max-width:760px){.vy{--search-control-height:48px}}
+@media(max-width:480px){.vy{--search-control-height:44px}}
+body.home-globe .world-home-query #book.vq>.vrow label,
+body.home-globe .world-home-query #book.vq>.vrow>.vbtn{height:var(--search-control-height);min-height:var(--search-control-height);box-sizing:border-box}
+body.home-globe .world-home-query #book.vq>.vrow label{padding:6px 10px}
+@media(max-width:760px){body.home-globe .world-home-query #book.vq>.vrow label{padding:3px 8px}body.home-globe .world-home-query #book.vq>.vrow label input{height:22px;margin-top:1px}}
+@media(max-width:480px){body.home-globe .world-home-query #book.vq>.vrow label{padding:2px 8px}body.home-globe .world-home-query #book.vq>.vrow label span{font-size:11px}body.home-globe .world-home-query #book.vq>.vrow label input{height:21px;font-size:14px}}
 
 /* Keep the Japan gallery focused on the photos without the shared button treatment. */
 body.vy[data-screen=holidays] .trip-gallery>button,

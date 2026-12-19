@@ -7,7 +7,7 @@
 <h2 id="apply">Prepare for a Travel Visa</h2>
 <form class="vbox vgrid visa-check-form" action="#check">
 @foreach(['destination'=>['France','India','Indonesia','Switzerland','Japan'],'passport'=>['India','France','Indonesia','Switzerland','Japan']] as $key=>$countries)
-<label>Select {{ ucfirst($key) }}<select name="{{ $key }}">@foreach($countries as $country)<option @selected(request($key,$key==='destination'?'France':'India')===$country)>{{ $country }}</option>@endforeach</select></label>@endforeach<button class="vbtn orange">Prepare Checklist →</button></form>
+<label>Select {{ ucfirst($key) }}<select name="{{ $key }}">@foreach($countries as $country)<option @selected(request($key,$key==='destination'?'France':'India')===$country)>{{ $country }}</option>@endforeach</select></label>@endforeach<button class="vbtn">Prepare Checklist →</button></form>
 @php($visaDestination=request('destination','France'))
 <br><div class="vgrid" style="--n:2"><img class="vpic" src="/images/travel/{{ ['Japan'=>'fujilake','France'=>'paris','India'=>'taj','Indonesia'=>'bali','Switzerland'=>'swiss'][$visaDestination]??'earth' }}.jpg" alt="">
 <div class="vbox"><h2>Eligibility Guidance</h2><p>This is a planning checklist. Check the destination’s official immigration service for current entry rules and fees before booking.</p></div>
