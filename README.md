@@ -87,3 +87,4 @@ For an offline visual review, open `output/Compare/index.html` from the separate
 ## Sleeper tours
 
 Open [the train coach](http://127.0.0.1:8000/book/38) or [the bus](http://127.0.0.1:8000/book/42) and choose **3D tour**. Pick a quilt in the aisle or a berth on the map. **My berth** returns to the selected bed and **Aisle** returns to the overview. The photo view and the accessible form work independently of WebGL. These models illustrate the layout and do not represent a specific carrier's vehicles.
+# indiyatri
