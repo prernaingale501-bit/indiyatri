@@ -919,7 +919,7 @@ body.vy[data-screen="my-trips"] .trip-upcoming-secondary span{font-size:.86em}
 }
 
 /* Compact the service search panel on the immersive home page. */
-body.home-globe .world-home-query{position:relative;z-index:8;width:min(94%,1600px);margin:-54px auto 0}
+body.home-globe .world-home-query{position:relative;z-index:8;width:min(94%,1600px);margin:0 auto}
 body.home-globe .world-home-query #book.vq{--pad:0;--gap:10px;width:100%;padding:14px 18px 16px;border:1px solid #b9d9e9;border-radius:24px;background:linear-gradient(145deg,#fffffffa,#f4fafffa);box-shadow:0 14px 34px #0a3d6b25}
 body.home-globe .world-home-query #book.vq>.vtabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:0 0 12px;padding:0 0 11px;border-bottom:1px solid #c9ddea;overflow:visible}
 body.home-globe .world-home-query #book.vq>.vtabs>*{min-width:0;flex:initial;justify-content:center;gap:7px;padding:10px 6px;border-radius:18px;font-size:clamp(13px,.95vw,16px);white-space:nowrap}

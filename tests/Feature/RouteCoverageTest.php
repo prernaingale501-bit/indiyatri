@@ -77,8 +77,11 @@ class RouteCoverageTest extends TestCase
                 ->assertOk()
                 ->assertSee('class="journey"', false)
                 ->assertSee('home-destinations', false)
+                ->assertDontSee('class="shortcuts"', false)
                 ->assertSee('class="vlogo" href="/"', false);
         }
+
+        $this->get('/world')->assertOk()->assertSee('class="shortcuts"', false);
 
         $this->get('/?type=hotel')
             ->assertOk()

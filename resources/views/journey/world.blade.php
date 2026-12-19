@@ -1,20 +1,27 @@
 <section class="sky">
 <div class="sky-copy {{ request()->routeIs('home.globe')?'home-sky-copy':'' }}">
 @if(request()->routeIs('home.globe'))
-<small>EXPLORE THE WORLD WITH INDIYATRA</small><h1>Discover<br>Global <em>Destinations</em></h1>
+<small>EXPLORE THE WORLD WITH INDIYATRA</small><h1>Explore<br><em>the World</em></h1>
 <p>Plan, book, and experience unforgettable journeys<br>across 195+ countries — all in one place.</p>
+<label class="lookup-box"><x-glyph name="Search"/><input type="search" placeholder="Search a country, city or experience..." data-country list="names" aria-label="Search countries"><kbd>⌘ K</kbd></label><datalist id="names"></datalist>
 <div class="home-hero-actions"><a href="/countries"><x-glyph name="Compass"/>Explore the World　→</a><button data-film><x-glyph name="Play"/>Watch Stories</button></div>
 <div class="home-hero-stats"><span><x-glyph name="Globe"/><b>195+</b><small>Countries</small></span><span><x-glyph name="MapPin"/><b>100K+</b><small>Destinations</small></span><span><x-glyph name="Users"/><b>8.5K+</b><small>Experiences</small></span></div>
-<input type="search" data-country list="names" hidden><datalist id="names"></datalist><a id="planCountry" href="/planner" hidden>Plan</a>
+<a id="planCountry" href="/planner" hidden>Plan</a>
 @else
-<small>@if(request()->routeIs('world','home'))EXPLORE THE WORLD</small><h1>Global World<br>Explorer @else GLOBAL EXPLORER</small><h1>Explore Every<br>Country on Earth @endif</h1>
+@if(request()->routeIs('world','home'))
+<small>EXPLORE THE WORLD</small><h1>@if(request()->routeIs('home'))Explore<br>the World @else Global World<br>Explorer @endif</h1>
+@else
+<small>GLOBAL EXPLORER</small><h1>Explore Every<br>Country on Earth</h1>
+@endif
 <p>An interactive journey across 195+ countries.<br>Discover places, plan trips, and experience<br>the world like never before.</p>
 <label class="lookup-box"><x-glyph name="Search"/> <input type="search" placeholder="Search a country, city or experience..." data-country list="names" aria-label="Search countries"><kbd>⌘ K</kbd></label><datalist id="names"></datalist>
-<div class="shortcuts">
+@if(request()->routeIs('home'))<a id="planCountry" href="/planner" hidden>Plan</a>@endif
+@unless(request()->routeIs('home','home.globe'))<div class="shortcuts">
 @foreach(['Explore Countries','Plan Itinerary','Watch Stories','Travel Insights'] as $i=>$label)
 @if($i===1)<a id="planCountry" href="/planner">@else<button @if(!$i) data-directory @elseif($i===2) data-film @else data-info="Travel Insights" @endif>@endif
 <x-glyph :name="['Globe','MapPin','Video','Users'][$i]"/>{{ $label }}@if($i===1)</a>@else</button>@endif
 @endforeach</div>
+@endunless
 @endif
 </div>
 <div class="planet"><div class="sphere"><canvas id="earth" width="480" height="480" aria-label="Rotate globe with arrow keys or drag" tabindex="0"></canvas></div><div class="air-route"><i></i></div><div class="halo"></div>

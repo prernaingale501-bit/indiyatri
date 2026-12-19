@@ -135,7 +135,8 @@ if(form){
  location.href='/search?'+new URLSearchParams({type:kind,destination:'Japan',departure:f.departure.value,return:addDaysToISO(f.departure.value,f.days.value-1),travellers:f.travellers.value});
  }
  };
- q('[data-days-full]').onclick=e=>{e.preventDefault();open('Seven days in Japan');[...all('#days button').map(b=>b.dataset.info),'Nara and the temple gardens','Return to Tokyo and departure'].forEach((day,i)=>add('p','Day '+(i+1)+' · '+day));add('button','Customize itinerary',()=>{modal.close();form.scrollIntoView();form.elements.days.focus()})};
+ const fullDays=q('[data-days-full]');
+ if(fullDays)fullDays.onclick=e=>{e.preventDefault();open('Seven days in Japan');[...all('#days button').map(b=>b.dataset.info),'Nara and the temple gardens','Return to Tokyo and departure'].forEach((day,i)=>add('p','Day '+(i+1)+' · '+day));add('button','Customize itinerary',()=>{modal.close();form.scrollIntoView();form.elements.days.focus()})};
 }
 const artifacts={
  'Samurai Armor':['A symbol of honor, discipline and Japan’s rich warrior heritage.','Iron, lacquer, silk & leather','Status, protection and identity'],
