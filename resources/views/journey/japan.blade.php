@@ -24,7 +24,7 @@ default=>[]};
 @foreach(match($scene){2=>['Nature','Culture','Technology','Food','Adventure'],4=>['Culture','Nature','Food','Innovation'],5=>['Temples','Nature','Cities','Food','Shopping'],6=>['Rich Culture','Scenic Landscapes','World-Class Cuisine','Cutting-Edge Technology']} as $i=>$item)
 <button data-info="{{ $item }}"><x-glyph :name="(match($scene){2=>['Mountain','Landmark','Cpu','Soup','Trees'],4=>['Landmark','Mountain','Utensils','Sparkles'],5=>['Landmark','Mountain','Building2','Utensils','ShoppingBag'],6=>['Landmark','Mountain','Utensils','Cpu']})[$i]"/>{{ $item }}</button>
 @endforeach</div>@endif
-<div class="go"><a href="{{ $scene===5?'#builder':$planner }}">{{ [2=>'Plan Your Trip',3=>'Plan My Trip',4=>'Plan Your Japan Trip',5=>'Plan Your Trip',6=>'Plan Your Trip'][$scene] }}　→</a><button data-film>▷　 Watch {{ in_array($scene,[3,6])?'Story':'Experience' }}</button></div>
+<div class="go"><a href="{{ in_array($scene,[2,5])?'#builder':$planner }}">{{ [2=>'Plan Your Trip',3=>'Plan My Trip',4=>'Plan Your Japan Trip',5=>'Plan Your Trip',6=>'Plan Your Trip'][$scene] }}　→</a><button data-film>▷　 Watch {{ in_array($scene,[3,6])?'Story':'Experience' }}</button></div>
 </div>
 @if($markers)
 <div class="relief"><div class="viewport" data-relief="{{ $scene===3?'Island':'Japan' }}">
@@ -50,17 +50,19 @@ default=>[]};
 <div class="metrics facts"><span>▢　 Best Time to Visit<br>Mar – May, Sep – Nov</span><span>₹　 Avg. Trip Cost<br>₹1.2L – ₹2.5L per person</span><span>✈　 Flight Time (India)<br>~ 7h 30m</span><a href="/support">Visa<br>Check entry requirements</a></div>
 @elseif($scene===5)
 <div class="tower"><button data-zoom="1">➤</button><button data-zoom="1.15">+</button><button data-zoom=".87">−</button><button data-model="Japan">◇ 3D</button></div>
-<form id="builder" method="post" action="/planner">@csrf<h2>Plan Your Japan Trip</h2>
-<input type="hidden" name="destination" value="Japan"><input type="hidden" name="pace" value="balanced"><input type="hidden" name="budget" value="150000"><input type="hidden" name="prompt">
-<div>@foreach(['Itinerary','Flights','Hotels','Packages'] as $i=>$kind)<button type="button" data-kind="{{ ['plan','flight','hotel','package'][$i] }}">{{ $kind }}</button>@endforeach</div>
-<label>Duration<select name="days">@foreach(range(2,21) as $d)<option value="{{ $d }}" @selected($d===7)>{{ $d }} Days</option>@endforeach</select></label>
-<label>Travelers<select name="travellers">@foreach(range(1,9) as $d)<option value="{{ $d }}" @selected($d===2)>{{ $d }} {{ Str::plural('Adult',$d) }}</option>@endforeach</select></label>
-<label>Travel Date<input name="departure" type="date" required min="{{ today()->toDateString() }}" value="{{ today()->addMonth()->toDateString() }}"></label>
-<button class="aqua">Create Itinerary　✦</button><a href="{{ $planner }}">Or customize manually　→</a></form>
 @else
 <aside class="nation"><b>◎　Explore Countries</b>@foreach(['Japan','France','Italy','United States','United Kingdom','United Arab Emirates','Thailand','Singapore'] as $i=>$n)<a href="{{ $i?'/explore?country='.urlencode($n):$urls[2] }}">{{ ['🇯🇵','🇫🇷','🇮🇹','🇺🇸','🇬🇧','🇦🇪','🇹🇭','🇸🇬'][$i] }}　{{ $n }}</a>@endforeach<a href="/explore#countries">View All Countries　→</a></aside>
 <aside class="nation details"><b>🇯🇵　Japan</b>@foreach(['Capital'=>'Tokyo','Language'=>'Japanese','Currency'=>'Japanese Yen (¥)','Time Zone'=>'GMT +9','Seasons'=>'Spring · Summer · Fall · Winter'] as $label=>$value)<p>{{ $label }}<br><strong>{{ $value }}</strong></p>@endforeach</aside>
 <button class="turn" data-model="Japan">⟳　Drag to Explore Japan in 3D</button>
+@endif
+@if(in_array($scene,[2,5]))
+<form id="builder" method="post" action="/planner">@csrf<h2>Plan Your Japan Trip</h2>
+<input type="hidden" name="destination" value="Japan"><input type="hidden" name="pace" value="balanced"><input type="hidden" name="budget" value="150000"><input type="hidden" name="prompt">
+<div>@foreach(['Itinerary','Flights','Hotels','Packages'] as $i=>$kind)<button type="button" data-kind="{{ ['plan','flight','hotel','package'][$i] }}">{{ $kind }}</button>@endforeach</div>
+<label><x-glyph name="CalendarDays"/> Duration<select name="days">@foreach([7,3,5,10,14] as $d)<option value="{{ $d }}" @selected($d===7)>{{ $d }} Days</option>@endforeach</select></label>
+<label><x-glyph name="Users"/> Travelers<select name="travellers">@foreach(range(1,9) as $d)<option value="{{ $d }}" @selected($d===2)>{{ $d }} {{ Str::plural('Adult',$d) }}</option>@endforeach</select></label>
+<label><x-glyph name="CalendarDays"/> Travel Date<input name="departure" type="date" required min="{{ today()->toDateString() }}" value="{{ today()->addMonth()->toDateString() }}"></label>
+<button class="aqua">Create Itinerary　✦</button><a href="{{ $planner }}">Or customize manually　→</a></form>
 @endif
 </section>
 @if(in_array($scene,[2,5,6]))

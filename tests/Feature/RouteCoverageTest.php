@@ -37,6 +37,21 @@ class RouteCoverageTest extends TestCase
             $this->get('/destinations/'.$destination)->assertOk();
         }
 
+        $this->get('/destinations/japan')->assertOk()
+            ->assertSee('Top Destinations')
+            ->assertSee('Culture & Food')
+            ->assertSee('Plan Your Japan Trip')
+            ->assertSee('href="#builder"', false)
+            ->assertSee('id="builder"', false);
+        $this->get('/destinations/japan?view=itinerary')->assertOk()
+            ->assertSee('Plan Your Japan Trip')
+            ->assertSee('Travelers')
+            ->assertSee('id="builder"', false);
+        $this->get('/country/japan')->assertOk()
+            ->assertSee('Seasons in Japan')
+            ->assertSee('Travel Essentials')
+            ->assertDontSee('Experience Japan</button>');
+
         foreach ([
             'flight' => ['origin' => 'Delhi', 'destination' => 'Goa'],
             'hotel' => ['destination' => 'Bali'],
@@ -74,13 +89,19 @@ class RouteCoverageTest extends TestCase
         Storage::fake('local');
 
         $this->get('/account')->assertRedirect('/login');
+        $this->get('/planner')->assertOk();
+        $this->get('/planner?destination=India&customize=1')->assertOk();
 
-        $this->post('/planner', [
+        $planResponse = $this->post('/planner', [
             'destination' => 'Japan', 'days' => 3, 'budget' => 50000, 'pace' => 'balanced',
-        ])->assertRedirect();
-        $planUrl = url()->previous();
-        $planPath = parse_url(session()->previousUrl() ?? $planUrl, PHP_URL_PATH);
-        $this->assertNotEmpty($planPath);
+        ]);
+        $planResponse->assertRedirect();
+        $planPath = parse_url($planResponse->headers->get('Location'), PHP_URL_PATH);
+        $this->assertMatchesRegularExpression('#^/planner/[^/]+$#', $planPath);
+        $this->get($planPath)->assertOk()->assertSee('Japan');
+        $this->patch($planPath, ['titles' => ['Kyoto temples', 'Osaka food tour']])
+            ->assertRedirect($planPath);
+        $this->get($planPath)->assertOk()->assertSee('Kyoto temples')->assertSee('Osaka food tour');
 
         $flight = InventoryItem::where('type', 'flight')->firstOrFail();
         $departure = today()->addDays(14)->toDateString();

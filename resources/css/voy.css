@@ -1027,6 +1027,11 @@ body.vy:is([data-screen="country"],[data-screen="planner"]) #info>button.vbanner
 }
 @media(max-width:480px){.vy[data-screen=offers] .offer-carousel{--offer-visible:1}.vy[data-screen=offers] .offer-carousel-track>[data-section]{flex-basis:100%}}
 
+/* Keep Japan's country reference panels as two balanced columns. */
+.vy[data-screen=country] #info.country-info-grid--japan{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}
+.vy[data-screen=country] #info.country-info-grid--japan>.vbox{height:100%}
+@media(max-width:760px){.vy[data-screen=country] #info.country-info-grid--japan{grid-template-columns:minmax(0,1fr)!important}}
+
 /* Align premium search and quote actions to the height of their form controls. */
 .vy{--search-control-height:56px}
 .vy .vq .vrow>label,.vy .vq .vrow>.vbtn{height:var(--search-control-height);min-height:var(--search-control-height)}
@@ -1047,6 +1052,26 @@ body.vy:is([data-screen="country"],[data-screen="planner"]) #info>button.vbanner
 .vy[data-screen=experiences] .experience-category-image{display:block;width:100%;height:clamp(76px,6.5vw,128px);margin:0;object-fit:cover;border-radius:.72em}
 .vy[data-screen=experiences] .experience-feature-image,
 .vy[data-screen=experiences] .experience-feature-image.iy-button{display:block;align-self:stretch;box-sizing:border-box;width:100%;min-width:0;min-height:0;height:auto;padding:0!important;border:0!important;border-radius:1em!important;background:transparent!important;box-shadow:none!important;overflow:hidden}
+
+/* Tokyo overview feature card and responsive three-column booking layout. */
+.vy[data-screen=tokyo] .tokyo-overview{grid-template-columns:minmax(250px,1.1fr) minmax(190px,.82fr) minmax(320px,1.12fr);align-items:stretch}
+.vy[data-screen=tokyo] .tokyo-feature-preview,
+.vy[data-screen=tokyo] .tokyo-feature-preview.iy-button{
+ box-sizing:border-box;display:flex;align-items:flex-end;justify-content:flex-start;width:100%;height:auto!important;min-height:clamp(260px,27vw,420px);margin:0;padding:1.5em!important;overflow:hidden;
+ border:1px solid #d4edf4!important;border-radius:1.25em!important;background-image:linear-gradient(0deg,#001b32ed 0%,#001b3245 52%,#001b3210 100%),var(--bg)!important;background-position:center!important;background-size:cover!important;background-color:#063c55!important;
+ color:#fff!important;text-align:left;box-shadow:0 9px 24px #063c5540!important;text-shadow:0 2px 8px #001b32a8
+}
+.vy[data-screen=tokyo] .tokyo-feature-preview:is(:hover,:focus-visible){opacity:.88;filter:none;translate:0 0}
+.vy[data-screen=tokyo] .tokyo-feature-copy{display:grid;justify-items:start;gap:.45em;max-width:23em}
+.vy[data-screen=tokyo] .tokyo-feature-copy>.glyph{width:2em;height:2em;color:#9df5f2}
+.vy[data-screen=tokyo] .tokyo-feature-copy small{font-size:.78em;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.vy[data-screen=tokyo] .tokyo-feature-copy strong{font-size:clamp(1.45em,2vw,2em);line-height:1.12}
+.vy[data-screen=tokyo] .tokyo-feature-copy>span:last-child{font-size:.95em;line-height:1.35}
+.vy[data-screen=tokyo] .tokyo-facts{height:100%;gap:.62em}
+.vy[data-screen=tokyo] .tokyo-facts>div{padding:.4em 0;border-bottom:1px solid #c7dfec}
+.vy[data-screen=tokyo] .tokyo-overview>form{height:100%;gap:.7em}
+@media(max-width:1050px){.vy[data-screen=tokyo] .tokyo-overview{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vy[data-screen=tokyo] .tokyo-overview>form{grid-column:1/-1}}
+@media(max-width:760px){.vy[data-screen=tokyo] .tokyo-overview{grid-template-columns:minmax(0,1fr)}.vy[data-screen=tokyo] .tokyo-overview>form{grid-column:auto}.vy[data-screen=tokyo] .tokyo-feature-preview{min-height:250px}}
 .vy[data-screen=experiences] .experience-feature-image:is(:hover,:focus-visible){opacity:.86!important;filter:none!important;translate:0 0!important;background:transparent!important}
 .vy[data-screen=experiences] .experience-feature-image .vpic{display:block;width:100%;height:clamp(220px,24vw,430px);margin:0;object-fit:cover;border-radius:1em}
 @media(max-width:950px){.vy[data-screen=experiences] .experience-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

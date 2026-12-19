@@ -54,7 +54,7 @@ function enhanceTabs(root=document){
 }
 
 function enhance(element){
-  if(element.classList.contains('iy-button')||element.matches('.experience-category-tile,.experience-feature-image')||element.matches(CONTROL_BUTTONS)||element.matches(TAB_SELECTOR)||element.closest(CONTROL_GROUPS))return
+ if(element.classList.contains('iy-button')||element.matches('.experience-category-tile,.experience-feature-image,.tokyo-feature-preview')||element.matches(CONTROL_BUTTONS)||element.matches(TAB_SELECTOR)||element.closest(CONTROL_GROUPS))return
  element.classList.add('iy-button')
  const iconAlreadyPresent=element.querySelector('svg,.glyph')
  if(iconAlreadyPresent)return
