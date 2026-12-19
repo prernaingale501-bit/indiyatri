@@ -25,7 +25,11 @@ class PlannerController extends Controller
 
     public function create(Request $request): View
     {
-        $place = trim($request->string('destination')->toString()) ?: 'Japan';
+        $place = trim($request->string('destination')->toString()) ?: 'India';
+
+        if (! $request->boolean('customize') && in_array(Str::slug($place), ['india', 'japan', 'france', 'indonesia', 'switzerland'], true)) {
+            return view('voy.country', ['country' => Str::slug($place)]);
+        }
 
         return view('planner.create', [
             'stops' => $this->stops($place),

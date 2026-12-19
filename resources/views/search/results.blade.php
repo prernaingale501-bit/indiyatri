@@ -47,7 +47,7 @@ $map=$hotel&&strtolower($city)==='bali';
 @if($flight)<button hidden data-compare class="button">Compare selected flights</button>@endif
 @foreach($items as $item)
 <article id="offer-{{ $item->id }}" data-name="{{ $item->title }}" data-rating-value="{{ $item->meta['rating']??0 }}" data-features="{{ implode('|',$item->meta['amenities']??[]) }}" data-hour="{{ (int)substr($item->meta['departure_time']??'00',0,2) }}" class="box fare {{ $flight?'airline':'' }}" data-price="{{ $item->price }}" data-provider="{{ $hotel?$item->title:$item->provider }}" data-stops="{{ $item->meta['stops']??'' }}">
-@if(!$flight)<img src="/images/{{ match($item->type){'train','bus'=>'travel/'.($item->type==='train'?['bluetrain','goldtrain','trainhero','redtrain']:['bushero','purplebus','whitebus','redbus'])[$loop->index%4].'.jpg',default=>$item->photo} }}" alt="">@endif
+@if(!$flight)<img src="{{ asset('images/'.(in_array($item->type,['train','bus'])?'travel/'.($item->type==='train'?['bluetrain','goldtrain','trainhero','redtrain']:['bushero','purplebus','whitebus','redbus'])[$loop->index%4].'.jpg':ltrim($item->image??'travel/hotel.jpg','/'))) }}" alt="{{ $item->title }}" loading="lazy">@endif
 <div><h3>@if($flight)<span class="airlogo"><x-glyph name="Plane"/></span> @endif{{ $flight?$item->provider:$item->title }}</h3>
 @if($flight)<small>{{ $item->title }}</small><div class="schedule"><b>{{ $item->meta['departure_time'] }}</b><span>{{ $item->meta['duration'] }}<br>──── <x-glyph name="Plane"/> ────<br>{{ $item->meta['stops'] }}</span><b>{{ $item->meta['arrival_time'] }}</b></div>
 @elseif(in_array($item->type,['bus','train'])&&isset($item->meta['departure_time']))

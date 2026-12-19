@@ -6,7 +6,7 @@ $model=in_array($selected,['Japan','India','France','Indonesia','Switzerland']);
 @endphp
 @section('hero')
 <script src="/geo.js"></script>
-<x-pano :photo="$photos[$selected]??'atlas'" :title="'Plan your trip to '.$selected" tag="Trip planner" desc="Choose a pace, set a budget and edit your day-by-day itinerary.">
+<x-pano :photo="$photos[$selected]??'earth-space-hero.png'" :title="'Plan your trip to '.$selected" tag="Trip planner" desc="Choose a pace, set a budget and edit your day-by-day itinerary.">
 <x-slot:actions><a class="vbtn" href="#plan"><x-glyph name="CalendarDays"/> Customize your trip</a></x-slot:actions>
 @if($model)<div class="vscene"><div><canvas data-model="{{ $selected }}" tabindex="0" aria-label="Route Map · Rotate {{ $selected }}"></canvas></div>
 <div class="vzoom"><button data-z="1.25" aria-label="Zoom in"><x-glyph name="Plus"/></button><button data-z=".8" aria-label="Zoom out"><x-glyph name="Minus"/></button><button data-spinmap aria-label="Rotate"><x-glyph name="Orbit"/></button></div></div>@endif

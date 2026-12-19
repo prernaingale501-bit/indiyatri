@@ -2,7 +2,7 @@
 <div class="home-destinations-heading"><h2>Popular Around the World</h2><a href="/countries">View All Destinations　→</a></div>
 <div class="home-destination-grid">
 @foreach([
- ['Japan','Modern meets tradition','fujilake','/country/japan'],
+ ['India','Heritage, mountains & culture','taj','/country/india'],
  ['Switzerland','The land of Alps','swiss','/country/switzerland'],
  ['Italy','History, art & cuisine','italy','/search?type=package&destination=Italy'],
  ['Bali','Beaches, temples & more','bali','/search?type=package&destination=Bali'],

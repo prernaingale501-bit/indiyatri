@@ -23,15 +23,16 @@ class VoyageTest extends TestCase
         foreach (['/explore', '/support', '/destinations/japan', '/planner', '/login', '/flights', '/my-trips'] as $path) {
             $this->get($path)->assertOk()->assertSee('class="vbar"', false)->assertSee('class="vfoot"', false)->assertDontSee('class="skybar"', false);
         }
-        $this->get('/planner?destination=Japan')->assertSee('data-model="Japan"', false)->assertSee('Kyoto temple gardens')->assertDontSee('Jungfraujoch Excursion');
-        $this->get('/planner?destination=Switzerland')->assertSee('data-model="Switzerland"', false)->assertSee('Jungfraujoch Excursion');
+        $this->get('/planner?destination=Japan')->assertSee('data-model="Japan"', false)->assertSee('Plan Your Japan Trip')->assertSee('Kyoto');
+        $this->get('/planner?destination=Switzerland')->assertSee('data-model="Switzerland"', false)->assertSee('Plan Your Switzerland Trip')->assertSee('Jungfrau Region');
     }
 
     public function test_transport_and_destination_scenery(): void
     {
-        foreach (['/' => 'atlas', '/flights' => 'cumulus', '/hotels' => 'lagoon', '/country/india' => 'ladakh', '/country/france' => 'lavender-fields', '/country/switzerland' => 'matterhorn', '/country/japan' => 'fujilake', '/country/indonesia' => 'bali'] as $url => $photo) {
+        foreach (['/' => 'earth-space-hero.png', '/flights' => 'cumulus', '/hotels' => 'lagoon', '/country/india' => 'ladakh', '/country/france' => 'lavender-fields', '/country/switzerland' => 'matterhorn', '/country/japan' => 'fujilake', '/country/indonesia' => 'bali'] as $url => $photo) {
             $this->get($url)->assertOk()->assertSee('data-scenery="'.$photo.'"', false);
-            $this->assertFileExists(public_path("images/travel/{$photo}.jpg"));
+            $imagePath=str_ends_with($photo,'.png')||str_ends_with($photo,'.jpg')?$photo:$photo.'.jpg';
+            $this->assertFileExists(public_path("images/travel/{$imagePath}"));
         }
         $this->get('/trains')->assertSee('data-ground="train"', false)->assertSee('data-preview-seat="U2"', false);
         $this->get('/buses')->assertSee('data-ground="bus"', false);

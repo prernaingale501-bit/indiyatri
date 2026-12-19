@@ -1,7 +1,7 @@
 @extends('layouts.voy')
 @section('title', $plan->title)
 @section('hero')
-<x-pano :title="$plan->title" tag="Your itinerary" :photo="['Japan'=>'fujilake','India'=>'taj','Switzerland'=>'swissrail','France'=>'paris','Indonesia'=>'bali','Tokyo'=>'tokyoblue','Bali'=>'balipool'][$plan->destination]??'atlas'" :desc="ucfirst(data_get($plan->itinerary,'0.pace','balanced')).' pace'"/>
+<x-pano :title="$plan->title" tag="Your itinerary" :photo="['Japan'=>'fujilake','India'=>'taj','Switzerland'=>'swissrail','France'=>'paris','Indonesia'=>'bali','Tokyo'=>'tokyoblue','Bali'=>'balipool'][$plan->destination]??'earth-space-hero.png'" :desc="ucfirst(data_get($plan->itinerary,'0.pace','balanced')).' pace'"/>
 @endsection
 @section('content')
 <section class="vsplit"><div class="vbox"><form method="post" action="{{route('planner.update',$plan->share_token)}}">@csrf @method('PATCH')

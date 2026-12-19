@@ -65,7 +65,8 @@ class TravelFlowTest extends TestCase
 
     public function test_planner_displays_the_route_preview(): void
     {
-        $this->get('/planner')->assertOk()->assertSee('Route Map');
+        $this->get('/planner')->assertOk()->assertSee('Incredible India')->assertSee('Plan Your India Trip')
+            ->assertSee('Suggested 7-Day Itinerary')->assertSee('Top Destinations in India');
     }
 
     public function test_flight_selection_carries_seat_and_fare_to_checkout(): void
@@ -119,14 +120,14 @@ class TravelFlowTest extends TestCase
     public function test_home_globe_route_keeps_root_homepage_unchanged(): void
     {
         $this->get('/Home')->assertOk()
-            ->assertSee('body data-screen="Home" class="vy"', false)
+            ->assertSee('body data-screen="Home" class="vy home-globe"', false)
             ->assertSee('id="earth"', false)
             ->assertSee('Search Flights')
             ->assertSee('Travel Offers for Your Next Trip')
             ->assertSee('Curated Holidays for Every Traveller');
 
         $this->get('/')->assertOk()
-            ->assertSee('data-scenery="atlas"', false)
+            ->assertSee('data-scenery="earth-space-hero.png"', false)
             ->assertSee('href="/Home"', false)
             ->assertSee('Search Flights')
             ->assertSee('Travel Offers for Your Next Trip')

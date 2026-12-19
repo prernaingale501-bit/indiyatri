@@ -4,4 +4,4 @@
 <label><x-glyph name="CalendarDays"/> Duration<select name="days">@foreach([7,3,5,10,14] as $days)<option value="{{ $days }}">{{ $days }} Days</option>@endforeach</select></label>
 <label><x-glyph name="Users"/> Travellers<select data-group>@foreach(range(1,9) as $n)<option @selected($n===2)>{{ $n }} adults</option>@endforeach</select></label>
 <label><x-glyph name="CalendarDays"/> Travel Date<input type="date" data-start value="{{ now()->addMonth()->toDateString() }}"></label><input type="hidden" name="prompt">
-<button class="vbtn">Create Itinerary ✧</button><a href="/planner?destination={{ $place }}">Or customize manually →</a></form>
+<button class="vbtn">Create Itinerary ✧</button><a href="/planner?destination={{ $place }}&customize=1">Or customize manually →</a></form>

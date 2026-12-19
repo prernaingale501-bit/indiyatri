@@ -55,7 +55,7 @@ class TravelController extends Controller
     {
         $mode = $request->route('mode') ?? $request->input('type', 'flight');
         $request->mergeIfMissing(['type' => $mode, 'origin' => in_array($mode, ['flight', 'train', 'bus']) ? 'Delhi' : '', 'destination' => match ($mode) {
-            'hotel' => 'Bali','bus' => 'Manali','train' => 'Mumbai','package','experience' => 'Japan',default => 'Tokyo'
+            'hotel' => 'Bali','bus' => 'Manali','train' => 'Mumbai','package' => 'Greece','experience' => 'Bali','flight' => 'London','transfer' => 'Dubai',default => 'India'
         }, 'departure' => now()->addMonth()->toDateString(), 'travellers' => 1]);
         $data = $request->validate([
             'type' => ['required', 'in:flight,hotel,package,train,bus,experience,transfer'],

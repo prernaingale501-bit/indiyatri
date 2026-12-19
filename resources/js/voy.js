@@ -9,6 +9,20 @@ while(priceNodes.nextNode()){
 const form=q('.vq')
 if(form){
  const {origin,destination,departure,return:end}=form.elements
+ const travellerValue=form.elements.travellers
+ const travellerLabel=form.querySelector('[data-traveller-label]')
+ if(travellerValue&&travellerLabel){
+  const updateTravellerCount=value=>{
+   travellerValue.value=value
+   travellerLabel.textContent=`${value} Adult${value===1?'':'s'}`
+   all('[data-traveller-option]').forEach(option=>{
+    const selected=Number(option.dataset.travellerOption)===value
+    option.classList.toggle('active',selected)
+    option.querySelector('.traveller-check').textContent=selected?'✓':''
+   })
+  }
+  all('[data-traveller-option]').forEach(option=>option.onclick=()=>updateTravellerCount(Number(option.dataset.travellerOption)))
+ }
  if(origin)q('[data-reverse]').onclick=()=>[origin.value,destination.value]=[destination.value,origin.value]
  if(end){
  departure.onchange=()=>{setDateMinimum(end,departure.value);if(end.value&&end.value<departure.value)setDateInput(end,addDaysToISO(departure.value,7))}

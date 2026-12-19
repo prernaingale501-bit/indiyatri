@@ -1,0 +1,85 @@
+:root{
+  --iy-button-background:linear-gradient(165deg,#08c5ce 0%,#008895 52%,#00566b 100%);
+  --iy-button-shadow:0 7px 16px #00374d2b,inset 0 1px 0 #ffffff65;
+}
+
+.iy-button,
+.vy .iy-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.62em;
+  min-height:2.65em;
+  padding:.72em 1.35em;
+  border:1px solid #ffffff88;
+  border-radius:999px;
+  background:var(--iy-button-background)!important;
+  color:#fff!important;
+  box-shadow:var(--iy-button-shadow);
+  font-family:inherit;
+  font-size:1em;
+  font-weight:800;
+  line-height:1.2;
+  text-align:center;
+  text-decoration:none!important;
+  text-shadow:none;
+  cursor:pointer;
+  transition:opacity .18s ease;
+}
+
+.iy-button:hover,
+.iy-button:focus-visible,
+.vy .iy-button:hover,
+.vy .iy-button:focus-visible{
+  opacity:.78!important;
+  filter:none!important;
+  translate:0 0!important;
+  transform:none!important;
+  background:var(--iy-button-background)!important;
+  color:#fff!important;
+}
+
+.iy-button:focus-visible{outline:3px solid #00aebb80;outline-offset:3px}
+.iy-button:active{opacity:.9!important;translate:0 0!important}
+.iy-button:disabled,.iy-button[aria-disabled="true"]{opacity:.5!important;cursor:not-allowed;box-shadow:none}
+.iy-button :is(svg,.glyph){width:1.18em;height:1.18em;flex:none}
+.iy-button .glyph{color:currentColor}
+.iy-button .iy-button-icon{width:1.1em;height:1.1em;flex:none}
+.iy-button-icon--reverse{transform:scaleX(-1)}
+.iy-tab-icon{width:1.12em;height:1.12em;flex:none;color:#008795}
+.iy-button--icon{min-width:2.65em;width:2.65em;padding:.5em;aspect-ratio:1}
+
+button[data-heart],
+.iy-button[data-heart]{
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  color:#c93349!important;
+  box-shadow:none!important;
+}
+button[data-heart]:is(:hover,:focus-visible),
+.iy-button[data-heart]:is(:hover,:focus-visible){
+  background:transparent!important;
+  color:#ad263a!important;
+  opacity:.76!important;
+  filter:none!important;
+  translate:0 0!important;
+  transform:none!important;
+}
+button[data-heart][aria-pressed="true"] :is(svg,.glyph),
+.iy-button[data-heart][aria-pressed="true"] :is(svg,.glyph){fill:currentColor!important}
+
+/* Match the Visa form action to the adjacent Bootstrap select controls. */
+.visa-check-form>.iy-button{
+  align-self:end;
+  box-sizing:border-box;
+  height:2.55em;
+  min-height:2.55em;
+  padding:.4em 1.2em;
+  line-height:1.2;
+}
+
+@media(max-width:600px){
+  .iy-button,.vy .iy-button{min-height:2.45em;padding:.62em 1.05em}
+  .iy-button--icon{min-width:2.45em;width:2.45em;padding:.42em}
+}

@@ -30,12 +30,18 @@ class JourneySeeder extends Seeder
         $add('bus', 'Delhi', 'Manali', [['Himachal Roadways', 1249, 'bushero'], ['ZingBus', 1399, 'bushero'], ['Laxmi Holidays', 1349, 'bushero'], ['CityLand Travels', 1299, 'bushero']]);
         $add('hotel', null, 'Bali', [['The Amala Seminyak', 12500, 'villa'], ['Padma Resort Legian', 14200, 'pool'], ['The Haven Canggu', 6800, 'resort']]);
         $add('experience', null, 'Japan', [['Kiyomizu Temple Guided Tour', 2450, 'kimono'], ['Traditional Japanese Tea Ceremony', 3250, 'tea'], ['Scenic Rail Journey', 4800, 'trainhero'], ['Onsen Experience', 3950, 'onsen'], ['Tokyo Street Food Tour', 2950, 'sushi'], ['Cherry Blossom Walk', 2750, 'sakura']]);
+        $add('experience', null, 'Bali', [['Ubud Rice Terrace Walk', 2800, 'bali'], ['Sunset Coast Cruise', 3600, 'sea']]);
+        $add('experience', null, 'France', [['Paris Evening River Cruise', 4200, 'paris'], ['Provence Market & Village Tour', 5100, 'provence']]);
+        $add('experience', null, 'India', [['Old Delhi Heritage Walk', 1800, 'delhi'], ['Jaipur Palace & Food Tour', 3200, 'jaipur']]);
+        $add('experience', null, 'Switzerland', [['Swiss Alpine Rail Journey', 8900, 'swissrail']]);
+        $add('experience', null, 'Dubai', [['Dubai Desert Safari', 6200, 'dubai']]);
         $add('package', null, 'Japan', [['Mount Fuji & Hakone Escape', 149000, 'fujilake'], ['Classic Japan Experience', 209000, 'gate']]);
         $add('package', null, 'Switzerland', [['Highlights of Switzerland', 209000, 'swiss'], ['Grand Swiss Rail Journey', 249000, 'swissrail']]);
         $add('package', null, 'Indonesia', [['Java & Bali Explorer', 159000, 'bali'], ['Island Escape', 179000, 'balipool']]);
         $add('package', null, 'India', [['Delhi, Agra & Jaipur', 59000, 'taj'], ['Backwater Escape', 39000, 'sea']]);
         $add('package', null, 'France', [['Paris City Break', 120000, 'paris'], ['French Alps Escape', 179900, 'snow']]);
         $add('transfer', null, 'Tokyo', [['Airport transfer to Tokyo', 2800, 'tokyo']]);
+        $add('transfer', null, 'Dubai', [['Airport transfer to Dubai', 2400, 'dubai']]);
         foreach (['France' => 'paris', 'Greece' => 'greece', 'Maldives' => 'sea', 'Italy' => 'italy', 'United States' => 'america'] as $place => $photo) {
             $add('package', null, $place, [[$place.' Escape', 139000, $photo]]);
         }

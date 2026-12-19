@@ -126,7 +126,8 @@ function view(n,duration=1450){
  const offset=[vec(-47,8,-74),vec(0,1,-.016).setLength((host.clientWidth>850?68:79)/Math.min(2,aspect)),vec(-1.36,2.03,focus.z>0?-1.18:1.18),vec(2,.255,.001),vec(.001,1,-.023).setLength(Math.max(16,[39,17,14][section]/aspect))][n]
  jet.ambient.position.set(rowX-1.5,1.28,aisle)
  if(hero&&n===0)offset.set(-24,9,-58)
- if(n===0&&aspect<1.18)offset.multiplyScalar(1.18/aspect)
+ // Keep the aircraft at a useful scale in portrait previews. Multiplying
+ // the camera offset by 1/aspect pushed it much farther away on phones.
  tween={flyby,start:performance.now(),duration:paused||reduced?0:duration,before:controls.target.clone(),target,cut:jet.clip.constant,startFov:camera.fov,endFov:inside?76:38,end:inside||!n?4:.61}
  // Interpolate bearing independently of distance. A straight line through
  // the pole flips the view when the aircraft moves under the camera.

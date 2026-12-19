@@ -10,7 +10,7 @@ function open(title){
     viewer.showModal();
 }
 const galleries={
-    stories:['india','kimono','bali','swiss'], japan:['fuji','kyoto','tokyo','castle','snow'],
+    stories:['india','paris','bali','swiss'], japan:['fuji','kyoto','tokyo','castle','snow'],
     bali:['bali','hotel','resort','pool'], rooms:['suite','sleep','pool','villa'],
     aircraft:['business','seats','plane','flight'], train:['train','swiss','valley']
 };

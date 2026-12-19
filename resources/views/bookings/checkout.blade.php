@@ -1,6 +1,6 @@
 @extends('layouts.voy')
 @section('hero')
-<x-pano :photo="match($item->type){'flight'=>'cumulus','bus'=>'bushero','train'=>'trainhero','hotel'=>'lagoon',default=>['Japan'=>'fujilake','India'=>'ladakh','Indonesia'=>'bali','Switzerland'=>'matterhorn','France'=>'lavender-fields'][$item->destination]??'atlas'}" title="Complete Your Booking" :tag="'Book　›　'.ucfirst($item->type).'　›　Traveller Details'" desc="Add traveller details, choose add-ons and review your trip."/>
+<x-pano :photo="match($item->type){'flight'=>'cumulus','bus'=>'bushero','train'=>'trainhero','hotel'=>'lagoon',default=>['Japan'=>'fujilake','India'=>'ladakh','Indonesia'=>'bali','Switzerland'=>'matterhorn','France'=>'lavender-fields'][$item->destination]??'earth-space-hero.png'}" title="Complete Your Booking" :tag="'Book　›　'.ucfirst($item->type).'　›　Traveller Details'" desc="Add traveller details, choose add-ons and review your trip."/>
 @endsection
 @section('content')
 <div class="vtabs"><a href="#names"><x-glyph name="Users"/> Traveller Details & Add-ons</a><a href="#review"><x-glyph name="FileText"/> Review Booking</a><span><x-glyph name="BadgeCheck"/> Booking Confirmation</span></div>

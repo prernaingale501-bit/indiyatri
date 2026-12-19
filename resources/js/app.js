@@ -92,5 +92,7 @@ if(filters){
 
 if(document.querySelector('#earth'))import('./globe.js').then(m=>m.explorer());
 import './interactions.js';
+import('./bootstrap-selects.js');
+import('./ui-buttons.js');
 if(document.querySelector('.stage'))import('./journey.js');
 if(document.querySelector('.vbar'))import('./voy.js');

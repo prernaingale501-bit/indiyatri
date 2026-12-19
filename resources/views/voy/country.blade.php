@@ -1,6 +1,6 @@
 @extends('layouts.voy')
 @php
-$key=$country??request()->route('country');
+$key=$country??request()->route('country')??Str::slug(request('destination','india'));
 $place=ucfirst($key);
 [$photo,$desc,$places,$pics,$money,$lang,$acts]=match($key){
 'japan'=>['fujilake','A captivating blend of ancient traditions, serene temples, vibrant cities and breathtaking natural beauty.',['Tokyo','Kyoto','Osaka','Hokkaido'],['tokyo.webp','kyoto.webp','travel/dotonbori.jpg','travel/lavender.jpg'],'Japanese yen','Japanese',['Temple Visits','Sakura','Onsen','Japanese Cuisine','Mount Fuji','Bullet Train']],
@@ -34,6 +34,7 @@ if($key==='india'){
 }
 }
 @endphp
+@section('title',request()->routeIs('planner.create')?$place.' Trip Planner':($key==='india'?'Incredible India':'Experience '.$place))
 @section('hero')
 <script src="/geo.js"></script>
 <x-pano :data-country="$key" :photo="match($key){'india'=>'ladakh','france'=>'lavender-fields','switzerland'=>'matterhorn',default=>$photo}" :title="($key==='india'||$key==='indonesia'?'Incredible ':($key==='switzerland'?'':'Experience ')).$place" :desc="$desc" :tag="'Countries　›　'.$place" class="vcountry">

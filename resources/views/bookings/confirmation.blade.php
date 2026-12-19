@@ -2,7 +2,7 @@
 @section('title','Trip confirmation')
 @section('hero')
 @php($item=$booking->item)
-<x-pano :photo="match($item->type){'flight'=>'cumulus','bus'=>'bushero','train'=>'trainhero','hotel'=>'lagoon',default=>['Japan'=>'fujilake','India'=>'ladakh','Indonesia'=>'bali','Switzerland'=>'matterhorn','France'=>'lavender-fields'][$item->destination]??'atlas'}" :title="$booking->status==='confirmed'?'Journey Confirmed!':'Booking Cancelled'" tag="Booking Confirmation" desc="Demo reservation. No ticket issued or payment taken."/>
+<x-pano :photo="match($item->type){'flight'=>'cumulus','bus'=>'bushero','train'=>'trainhero','hotel'=>'lagoon',default=>['Japan'=>'fujilake','India'=>'ladakh','Indonesia'=>'bali','Switzerland'=>'matterhorn','France'=>'lavender-fields'][$item->destination]??'earth-space-hero.png'}" :title="$booking->status==='confirmed'?'Journey Confirmed!':'Booking Cancelled'" tag="Booking Confirmation" desc="Demo reservation. No ticket issued or payment taken."/>
 @endsection
 @section('content')
 <div class="vbox vrow" style="background:linear-gradient(135deg,white,#c5fff0)"><h2>Your {{ $item->destination }} journey is {{ $booking->status }}</h2><button class="vbtn" data-copyref="{{ $booking->reference }}">Copy　{{ $booking->reference }}</button></div>
