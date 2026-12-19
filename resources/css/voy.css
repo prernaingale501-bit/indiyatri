@@ -998,14 +998,21 @@ body.home-globe .world-home-query #book.vq>.vrow>.vbtn{min-height:50px;padding:8
  .vq .vrow>label,.vq .vrow>.vbtn,body.home-globe .world-home-query #book.vq>.vrow label,body.home-globe .world-home-query #book.vq>.vrow>.vbtn{min-height:44px}
 }
 
-/* Balance the five offer cards and keep their images compact at wide viewports. */
-.vy[data-screen=offers] main>.vgrid:has(>[data-section]){grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap)}
-.vy[data-screen=offers] main>.vgrid>[data-section]{grid-column:span 2;display:flex;flex-direction:column;height:100%;gap:.65em;padding:1em;overflow:hidden}
-.vy[data-screen=offers] main>.vgrid>[data-section]:nth-child(4){grid-column:2/span 2}
-.vy[data-screen=offers] main>.vgrid>[data-section]:nth-child(5){grid-column:4/span 2}
-.vy[data-screen=offers] main>.vgrid>[data-section] .vpic{height:clamp(104px,7.5vw,150px);margin:-1em -1em .2em;width:calc(100% + 2em);max-width:none;object-fit:cover}
-.vy[data-screen=offers] main>.vgrid>[data-section] h3{min-height:2.45em;margin:.2em 0;font-size:clamp(1em,1.15vw,1.35em);line-height:1.25}
-.vy[data-screen=offers] main>.vgrid>[data-section] .vbtn:last-child{margin-top:auto}
+/* Featured offers carousel keeps three even cards in view on desktop. */
+.vy[data-screen=offers] .offer-section-heading{display:flex;align-items:center;justify-content:space-between;gap:1em;margin:1.1em 0 .55em}
+.vy[data-screen=offers] .offer-section-heading h2{margin:.25em 0}
+.vy[data-screen=offers] .offer-carousel-controls{display:flex;align-items:center;gap:.45em;color:#42617a;font-size:.85em;font-weight:700}
+.vy[data-screen=offers] .offer-carousel-control{display:grid;place-items:center;width:2.5em;height:2.5em;padding:.45em;border:1px solid #c9e5f7;border-radius:50%;background:linear-gradient(150deg,#fff,#eaf8fc);color:#007e8d;box-shadow:0 4px 12px #0a66a01a;cursor:pointer;transition:opacity .18s ease}
+.vy[data-screen=offers] .offer-carousel-control:hover{opacity:.72}
+.vy[data-screen=offers] .offer-carousel-control:disabled{opacity:.42;cursor:default}
+.vy[data-screen=offers] .offer-carousel-control svg{display:block;width:1.15em;height:1.15em;overflow:visible}
+.vy[data-screen=offers] .offer-carousel-control svg path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vy[data-screen=offers] .offer-carousel{--offer-visible:3;overflow:hidden}
+.vy[data-screen=offers] .offer-carousel-track{display:flex;align-items:stretch;gap:var(--gap);transition:transform .45s cubic-bezier(.22,.68,0,1);will-change:transform}
+.vy[data-screen=offers] .offer-carousel-track>[data-section]{box-sizing:border-box;flex:0 0 calc((100% - 2 * var(--gap))/3);min-width:0;display:flex;flex-direction:column;height:auto;gap:.65em;padding:1em;overflow:hidden}
+.vy[data-screen=offers] .offer-carousel-track>[data-section] .vpic{height:clamp(104px,7.5vw,150px);margin:-1em -1em .2em;width:calc(100% + 2em);max-width:none;object-fit:cover}
+.vy[data-screen=offers] .offer-carousel-track>[data-section] h3{min-height:2.45em;margin:.2em 0;font-size:clamp(1em,1.15vw,1.35em);line-height:1.25}
+.vy[data-screen=offers] .offer-carousel-track>[data-section] .vbtn:last-child{margin-top:auto}
 /* Keep the country experience tile compact beside the seasons and essentials cards. */
 body.vy:is([data-screen="country"],[data-screen="planner"]) #info>button.vbanner{
  height:clamp(86px,6vw,140px);
@@ -1014,9 +1021,58 @@ body.vy:is([data-screen="country"],[data-screen="planner"]) #info>button.vbanner
  padding:.45em;
 }
 @media(max-width:760px){
- .vy[data-screen=offers] main>.vgrid:has(>[data-section]){grid-template-columns:repeat(2,minmax(0,1fr))}
- .vy[data-screen=offers] main>.vgrid>[data-section]{grid-column:auto!important}
- .vy[data-screen=offers] main>.vgrid>[data-section]:last-child:nth-child(odd){grid-column:1/-1!important;width:calc((100% - var(--gap))/2);justify-self:center}
- .vy[data-screen=offers] main>.vgrid>[data-section] .vpic{height:clamp(100px,16vw,145px)}
+ .vy[data-screen=offers] .offer-carousel{--offer-visible:2}
+ .vy[data-screen=offers] .offer-carousel-track>[data-section]{flex-basis:calc((100% - var(--gap))/2)}
+ .vy[data-screen=offers] .offer-carousel-track>[data-section] .vpic{height:clamp(100px,16vw,145px)}
 }
-@media(max-width:480px){.vy[data-screen=offers] main>.vgrid:has(>[data-section]){grid-template-columns:1fr}.vy[data-screen=offers] main>.vgrid>[data-section]:last-child:nth-child(odd){width:100%}}
+@media(max-width:480px){.vy[data-screen=offers] .offer-carousel{--offer-visible:1}.vy[data-screen=offers] .offer-carousel-track>[data-section]{flex-basis:100%}}
+
+/* Align premium search and quote actions to the height of their form controls. */
+.vy .voyage-search-panel{grid-template-columns:minmax(130px,1.3fr) minmax(112px,1fr) minmax(86px,.85fr) minmax(145px,1.35fr);align-items:stretch}
+.vy .voyage-search-panel>label{display:flex;flex-direction:column;justify-content:flex-end}
+.vy .voyage-search-panel :is(input,select){height:3.8em;min-height:3.8em;box-sizing:border-box;margin:.35em 0 0}
+.vy .voyage-search-panel .bootstrap-select-control{height:3.8em;min-height:3.8em;box-sizing:border-box;margin:.35em 0 0}
+.vy .voyage-search-panel .bootstrap-select-toggle{height:100%;min-height:100%;box-sizing:border-box;margin:0;padding:.68em;font-family:inherit;font-size:1em;font-weight:700;line-height:1.35}
+.vy .voyage-search-panel>.vbtn{height:3.8em;min-height:3.8em;box-sizing:border-box;align-self:end;justify-content:center;margin:.35em 0 0;padding:.5em .8em;line-height:1.2}
+.vy[data-screen=experiences] .experience-category-grid{grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch}
+.vy[data-screen=experiences] .experience-category-tile,
+.vy[data-screen=experiences] .experience-category-tile.iy-button{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:.65em;width:100%;min-width:0;min-height:0;height:100%;padding:.75em!important;border:1px solid #c9e5f7!important;border-radius:1.1em!important;background:linear-gradient(150deg,#fff,#f1f8ff)!important;color:#070d31!important;box-shadow:0 5px 15px #0a66a01c!important;text-align:center;white-space:normal;overflow:hidden}
+.vy[data-screen=experiences] .experience-category-tile:is(:hover,:focus-visible){opacity:.82!important;filter:none!important;translate:0 0!important;background:linear-gradient(150deg,#fff,#f1f8ff)!important;color:#070d31!important}
+.vy[data-screen=experiences] .experience-category-label{display:flex;align-items:center;justify-content:center;gap:.45em;min-height:2.6em;font-size:.88em;line-height:1.2}
+.vy[data-screen=experiences] .experience-category-label .glyph{display:block;flex:none;width:1.35em;height:1.35em;margin:0;color:#008795}
+.vy[data-screen=experiences] .experience-category-image{display:block;width:100%;height:clamp(76px,6.5vw,128px);margin:0;object-fit:cover;border-radius:.72em}
+.vy[data-screen=experiences] .experience-feature-image,
+.vy[data-screen=experiences] .experience-feature-image.iy-button{display:block;align-self:stretch;box-sizing:border-box;width:100%;min-width:0;min-height:0;height:auto;padding:0!important;border:0!important;border-radius:1em!important;background:transparent!important;box-shadow:none!important;overflow:hidden}
+.vy[data-screen=experiences] .experience-feature-image:is(:hover,:focus-visible){opacity:.86!important;filter:none!important;translate:0 0!important;background:transparent!important}
+.vy[data-screen=experiences] .experience-feature-image .vpic{display:block;width:100%;height:clamp(220px,24vw,430px);margin:0;object-fit:cover;border-radius:1em}
+@media(max-width:950px){.vy[data-screen=experiences] .experience-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.vy[data-screen=experiences] .experience-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vy[data-screen=experiences] .experience-category-image{height:110px}.vy[data-screen=experiences] .experience-feature-image .vpic{height:clamp(190px,60vw,330px)}}
+@media(min-width:761px){
+ .vy[data-screen=premium] #quote.premium-quote-form{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(180px,1fr);align-items:end}
+ .vy[data-screen=premium] #quote.premium-quote-form :is(input,textarea){height:3.15em;min-height:3.15em;box-sizing:border-box;resize:none}
+ .vy[data-screen=premium] #quote.premium-quote-form>.vbtn{height:3.15em;min-height:3.15em;box-sizing:border-box;align-self:end;justify-content:center;margin:.35em 0;padding:.5em .8em}
+}
+@media(max-width:760px){
+ .vy[data-screen=premium] #quote.premium-quote-form{grid-template-columns:1fr}
+ .vy[data-screen=premium] #quote.premium-quote-form :is(input,textarea){height:3.15em;min-height:3.15em;box-sizing:border-box;resize:none}
+ .vy[data-screen=premium] #quote.premium-quote-form>.vbtn{height:3.15em;min-height:3.15em;align-self:stretch;margin:.35em 0;padding:.5em .8em}
+}
+@media(max-width:600px){.vy .voyage-search-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.vy .voyage-search-panel>.vbtn{grid-column:1/-1}}
+@media(max-width:480px){.vy .voyage-search-panel{grid-template-columns:1fr}}
+
+/* Keep the Japan gallery focused on the photos without the shared button treatment. */
+body.vy[data-screen=holidays] .trip-gallery>button,
+body.vy[data-screen=holidays] .trip-gallery>button.iy-button{
+ min-width:0!important;
+ min-height:0!important;
+ width:100%;
+ height:100%;
+ padding:0!important;
+ border:0!important;
+ border-radius:.8em!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ overflow:hidden;
+}
+body.vy[data-screen=holidays] .trip-gallery>button:is(:hover,:focus-visible){opacity:.82!important;filter:none!important;translate:0 0!important;transform:none!important;background:transparent!important}
+body.vy[data-screen=holidays] .trip-gallery .vpic{display:block;width:100%;height:clamp(90px,8vw,150px);margin:0;object-fit:cover;border-radius:.8em}

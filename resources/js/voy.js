@@ -161,9 +161,44 @@ if(checkout){
  }
  checkout.oninput()
 }
+const offerCarousel=q('[data-offer-carousel]')
+let offerPosition=0
+function renderOfferCarousel(){
+ if(!offerCarousel)return
+ const track=offerCarousel.querySelector('[data-offer-track]')
+ const cards=[...track.querySelectorAll('[data-section]')]
+ const visible=cards.filter(card=>!card.hidden)
+ const perPage=Number.parseInt(getComputedStyle(offerCarousel).getPropertyValue('--offer-visible'),10)||3
+ offerPosition=Math.max(0,Math.min(offerPosition,Math.max(0,visible.length-perPage)))
+ const first=visible[offerPosition]
+ const gap=Number.parseFloat(getComputedStyle(track).columnGap)||0
+ const distance=first?first.getBoundingClientRect().width+gap:0
+ track.style.transform=`translateX(${-offerPosition*distance}px)`
+ const end=Math.min(visible.length,offerPosition+perPage)
+ cards.forEach(card=>{
+  const index=visible.indexOf(card)
+  const offscreen=card.hidden||index<offerPosition||index>=end
+  card.setAttribute('aria-hidden',String(offscreen))
+  card.inert=offscreen
+ })
+ const count=q('[data-offer-count]')
+ if(count)count.textContent=visible.length?`${offerPosition+1}–${end} of ${visible.length}`:'No offers'
+ all('[data-offer-step]').forEach(button=>{
+  button.disabled=offerPosition===(button.dataset.offerStep==='-1'?0:Math.max(0,visible.length-perPage))
+ })
+}
+all('[data-offer-step]').forEach(button=>button.addEventListener('click',()=>{
+ const visible=offerCarousel?.querySelectorAll('[data-section]:not([hidden])').length||0
+ const perPage=Number.parseInt(getComputedStyle(offerCarousel).getPropertyValue('--offer-visible'),10)||3
+ offerPosition=Math.max(0,Math.min(offerPosition+Number(button.dataset.offerStep),Math.max(0,visible-perPage)))
+ renderOfferCarousel()
+}))
+window.addEventListener('resize',renderOfferCarousel,{passive:true})
+renderOfferCarousel()
 function filterBy(name){
  all('[data-section]').forEach(card=>card.hidden=!!name&&name!==card.dataset.section)
  all('[data-filterby]').forEach(b=>b.classList.toggle('vactive',b.dataset.filterby===name))
+ renderOfferCarousel()
 }
 all('[data-filterby]').forEach(b=>b.onclick=()=>filterBy(b.dataset.filterby))
 let featured=1
