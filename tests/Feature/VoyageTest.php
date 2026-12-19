@@ -29,7 +29,8 @@ class VoyageTest extends TestCase
 
     public function test_transport_and_destination_scenery(): void
     {
-        foreach (['/' => 'earth-space-hero.png', '/flights' => 'cumulus', '/hotels' => 'lagoon', '/country/india' => 'ladakh', '/country/france' => 'lavender-fields', '/country/switzerland' => 'matterhorn', '/country/japan' => 'fujilake', '/country/indonesia' => 'bali'] as $url => $photo) {
+        $this->get('/')->assertOk()->assertSee('id="earth"', false)->assertSee('home-destinations', false);
+        foreach (['/flights' => 'cumulus', '/hotels' => 'lagoon', '/country/india' => 'ladakh', '/country/france' => 'lavender-fields', '/country/switzerland' => 'matterhorn', '/country/japan' => 'fujilake', '/country/indonesia' => 'bali'] as $url => $photo) {
             $this->get($url)->assertOk()->assertSee('data-scenery="'.$photo.'"', false);
             $imagePath=str_ends_with($photo,'.png')||str_ends_with($photo,'.jpg')?$photo:$photo.'.jpg';
             $this->assertFileExists(public_path("images/travel/{$imagePath}"));

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Booking;
+use App\Models\Destination;
 use App\Models\InventoryItem;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -25,8 +26,10 @@ class RouteCoverageTest extends TestCase
             '/', '/Home', '/countries', '/flights', '/hotels', '/trains', '/buses',
             '/experiences', '/offers', '/premium', '/visa', '/tokyo', '/holidays/japan',
             '/explore', '/world', '/support', '/login', '/register', '/my-trips',
+            '/search?type=transfer', '/?type=hotel', '/?type=experience', '/?type=package',
         ] as $path) {
-            $this->get($path)->assertOk();
+            $response = $this->get($path);
+            $this->assertTrue($response->isOk(), "GET {$path} returned {$response->status()}");
         }
 
         foreach (['india', 'japan', 'france', 'switzerland', 'indonesia'] as $country) {
@@ -64,6 +67,94 @@ class RouteCoverageTest extends TestCase
             $this->get('/search?'.http_build_query(['type' => $type] + $route))
                 ->assertOk()
                 ->assertSee('Search');
+        }
+    }
+
+    public function test_root_and_home_alias_render_the_globe_home_and_keep_booking_mode(): void
+    {
+        foreach (['/', '/Home'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('class="journey"', false)
+                ->assertSee('home-destinations', false)
+                ->assertSee('class="vlogo" href="/"', false);
+        }
+
+        $this->get('/?type=hotel')
+            ->assertOk()
+            ->assertSee('class="journey"', false)
+            ->assertSee('name="type" value="hotel"', false);
+        $this->get('/Home?type=hotel')
+            ->assertOk()
+            ->assertSee('class="journey"', false)
+            ->assertSee('name="type" value="hotel"', false);
+    }
+
+    public function test_every_explore_navigation_destination_is_reachable(): void
+    {
+        // These entries mirror the Explore and Book menus in layouts/voy.blade.php.
+        // Keep each path explicit so route regressions identify the broken destination.
+        foreach ([
+            '/Home',
+            '/countries',
+            '/world',
+            '/explore',
+            '/country/japan',
+            '/tokyo',
+            '/destinations/japan',
+            '/destinations/japan?view=island',
+            '/destinations/japan?view=heritage',
+            '/destinations/japan?view=itinerary',
+            '/destinations/japan?view=discover',
+            '/experiences',
+            '/premium',
+            '/visa',
+            '/offers',
+            '/my-trips',
+            '/planner',
+            '/support',
+            '/flights',
+            '/hotels',
+            '/trains',
+            '/buses',
+            '/holidays/japan',
+            '/search?type=transfer',
+        ] as $path) {
+            $this->get($path)->assertOk();
+        }
+
+        $this->get('/account')->assertRedirect('/login');
+    }
+
+    public function test_every_application_get_route_and_dynamic_page_renders_or_returns_its_expected_redirect(): void
+    {
+        foreach ([
+            '/', '/Home', '/countries', '/flights', '/hotels', '/trains', '/buses',
+            '/experiences', '/offers', '/premium', '/visa', '/tokyo', '/holidays/japan',
+            '/explore', '/world', '/support', '/login', '/register', '/my-trips', '/search', '/up',
+        ] as $path) {
+            $response = $this->get($path);
+            $this->assertTrue($response->isOk(), "GET {$path} returned {$response->status()}");
+        }
+
+        foreach (['japan', 'india', 'france', 'switzerland', 'indonesia'] as $country) {
+            $response = $this->get('/country/'.$country);
+            $this->assertTrue($response->isOk(), "GET /country/{$country} returned {$response->status()}");
+        }
+
+        foreach (Destination::query()->pluck('slug') as $destination) {
+            $response = $this->get('/destinations/'.$destination);
+            $this->assertTrue($response->isOk(), "GET /destinations/{$destination} returned {$response->status()}");
+        }
+
+        foreach (InventoryItem::query()->get() as $item) {
+            foreach (["/book/{$item->id}", "/book/{$item->id}/checkout"] as $path) {
+                $response = $this->get($path);
+                $this->assertTrue($response->isOk(), "GET {$path} returned {$response->status()}");
+            }
+
+            $this->get("/book/{$item->id}/seats")->assertStatus($item->type === 'flight' ? 200 : 404);
+            $this->get("/book/{$item->id}/tour")->assertStatus($item->type === 'hotel' ? 200 : 404);
         }
     }
 

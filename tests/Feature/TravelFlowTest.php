@@ -117,7 +117,7 @@ class TravelFlowTest extends TestCase
         }
     }
 
-    public function test_home_globe_route_keeps_root_homepage_unchanged(): void
+    public function test_root_and_home_globe_routes_render_the_same_home_experience(): void
     {
         $this->get('/Home')->assertOk()
             ->assertSee('body data-screen="Home" class="vy home-globe"', false)
@@ -127,10 +127,11 @@ class TravelFlowTest extends TestCase
             ->assertSee('Curated Holidays for Every Traveller');
 
         $this->get('/')->assertOk()
-            ->assertSee('data-scenery="earth-space-hero.png"', false)
-            ->assertSee('href="/Home"', false)
+            ->assertSee('body data-screen="home" class="vy home-globe"', false)
+            ->assertSee('id="earth"', false)
+            ->assertSee('href="/"', false)
             ->assertSee('Search Flights')
             ->assertSee('Travel Offers for Your Next Trip')
-            ->assertDontSee('id="earth"', false);
+            ->assertSee('Curated Holidays for Every Traveller');
     }
 }

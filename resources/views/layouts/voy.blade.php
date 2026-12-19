@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@yield('title',ucfirst(request()->segment(1)?:'Discover the World')) · IndYatra</title>@vite(['resources/css/app.css','resources/js/app.js'])</head>
 @php($immersive=isset($scene))
-<body data-screen="{{ $mode??request()->segment(1)??'home' }}" @class(['vy'=>!$immersive,'home-globe'=>request()->routeIs('home.globe')])>
+<body data-screen="{{ $mode??request()->segment(1)??'home' }}" @class(['vy'=>!$immersive,'home-globe'=>isset($globeDestinations)])>
 @if($immersive)<div class="vy">@endif
 <header class="vbar"><a class="vlogo" href="/"><svg class="brand-plane" viewBox="0 0 40 40" aria-hidden="true"><path fill="#02ced6" d="M3 13Q1 9 7 8L34 2Q40 1 38 7L30 35Q28 41 23 36L17 29Q10 36 9 28Z"/><path fill="white" d="M4 15 35 6 17 21 13 29 12 20Z"/><path fill="#bff9fc" d="M16 21 35 6 25 32Z"/></svg>IndYatra</a>
 <div class="dropdown"><button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><x-glyph name="Globe"/> Explore</button><div class="dropdown-menu">

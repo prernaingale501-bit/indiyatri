@@ -1,0 +1,91 @@
+:root{
+  --iy-content-gap:clamp(16px,1.55vw,26px);
+  --iy-card-radius:1.2em;
+  --iy-control-border:#bfd4e4;
+  --iy-focus-ring:0 0 0 3px #00aebb26;
+}
+
+/* Keep section rhythm predictable across the Voyager page family. */
+.vy main.vwrap>*+*{margin-block-start:var(--iy-content-gap)}
+.vy :is(.vbox,.vtabs,.fare,.filters){border-radius:var(--iy-card-radius)}
+
+/* Normalize form controls while leaving checkboxes, radios and range controls native. */
+.vy input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),
+.vy select,
+.vy textarea,
+.vy .bootstrap-select-toggle{
+  box-sizing:border-box;
+  border-color:var(--iy-control-border);
+  border-radius:.68em;
+}
+.vy input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),
+.vy select,
+.vy .bootstrap-select-toggle{
+  min-height:46px;
+  line-height:1.3;
+}
+.vy input:not([type=radio],[type=checkbox],[type=range],[type=hidden]):focus,
+.vy select:focus,
+.vy textarea:focus,
+.vy .bootstrap-select-toggle:focus-visible{
+  outline:0;
+  border-color:#4bb5c2;
+  box-shadow:var(--iy-focus-ring);
+}
+.vy textarea{min-height:108px;resize:vertical}
+
+/* Primary actions share the same teal finish and opacity-only hover feedback. */
+.vy :is(.iy-button,.vbtn,.button):not([data-heart]),
+:is(.iy-button,.button):not([data-heart]){
+  background:var(--iy-button-background)!important;
+  border:1px solid #ffffff88;
+  border-radius:999px;
+  color:#fff!important;
+  box-shadow:var(--iy-button-shadow);
+  text-decoration:none;
+  transition:opacity .18s ease;
+}
+.vy :is(.iy-button,.vbtn,.button):not([data-heart]):is(:hover,:focus-visible),
+:is(.iy-button,.button):not([data-heart]):is(:hover,:focus-visible){
+  opacity:.78!important;
+  filter:none!important;
+  translate:0 0!important;
+  transform:none!important;
+  background:var(--iy-button-background)!important;
+  color:#fff!important;
+}
+.vy :is(.iy-button,.vbtn,.button):not([data-heart]):focus-visible,
+:is(.iy-button,.button):not([data-heart]):focus-visible{
+  outline:3px solid #00aebb80;
+  outline-offset:3px;
+}
+.vy :is(.iy-button,.vbtn,.button):not([data-heart]):disabled,
+.vy :is(.iy-button,.vbtn,.button)[aria-disabled=true]{
+  opacity:.5!important;
+  cursor:not-allowed;
+}
+
+/* Give the origin/destination swap control its own space on wide search rows. */
+@media(min-width:761px){
+  .vy .vq .vrow>[data-reverse],
+  body.home-globe .world-home-query #book.vq>.vrow [data-reverse]{
+    box-sizing:border-box;
+    flex:0 0 42px;
+    width:42px;
+    min-width:42px;
+    height:42px;
+    min-height:42px;
+    margin:0 2px;
+    padding:0;
+    display:grid;
+    place-items:center;
+    line-height:1;
+  }
+}
+
+@media(max-width:760px){
+  :root{--iy-content-gap:16px}
+  .vy input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),
+  .vy select,
+  .vy .bootstrap-select-toggle{min-height:44px}
+}

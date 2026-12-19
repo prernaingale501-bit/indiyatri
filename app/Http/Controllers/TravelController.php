@@ -14,14 +14,14 @@ class TravelController extends Controller
 {
     public function home(): View
     {
-        return view('home');
+        return view('home', [
+            'globeDestinations' => Destination::orderBy('name')->get(),
+        ]);
     }
 
     public function homeWithGlobe(): View
     {
-        return view('home', [
-            'globeDestinations' => Destination::orderBy('name')->get(),
-        ]);
+        return $this->home();
     }
 
     public function explore(): View
