@@ -1,6 +1,6 @@
-# IndiYatra local travel demo
+# IndYatra local travel demo
 
-Laravel 13, SQLite, Blade, Vite and Three.js. The screen gallery in `output/IndiYatra-Preview/index.html` links to the running site. The application renders live components. It never loads the gallery as a page background.
+Laravel 13, SQLite, Blade, Vite and Three.js. The screen gallery in `output/IndYatra-Preview/index.html` links to the running site. The application renders live components. It never loads the gallery as a page background.
 
 ## Fresh local installation
 
@@ -17,7 +17,7 @@ npm run build
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Open [IndiYatra](http://127.0.0.1:8000/). For an existing configured project, keep its environment and database. The additional sample items can be inserted with `php artisan db:seed --class=JourneySeeder`. The release includes compiled front-end files.
+Open [IndYatra](http://127.0.0.1:8000/). For an existing configured project, keep its environment and database. The additional sample items can be inserted with `php artisan db:seed --class=JourneySeeder`. The release includes compiled front-end files.
 
 ## Review routes
 

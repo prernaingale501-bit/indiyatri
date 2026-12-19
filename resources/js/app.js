@@ -1,3 +1,5 @@
+import { addDaysToISO, setDateInput, setDateMinimum } from './date-controls.js';
+
 const nav = document.querySelector('[data-nav]');
 document.querySelector('[data-menu]')?.addEventListener('click', (event) => {
     const open = nav.classList.toggle('open');
@@ -34,8 +36,8 @@ if (form) {
     form.querySelector('[data-swap]').onclick=()=>[origin.value,destination.value]=[destination.value,origin.value];
     departure.onchange=()=>{
         const end=form.elements.return;
-        end.min=departure.value;
-        if(departure.value && end.value && end.value<departure.value) end.valueAsNumber=departure.valueAsNumber+604800000;
+        setDateMinimum(end, departure.value);
+        if(departure.value && end.value && end.value<departure.value) setDateInput(end, addDaysToISO(departure.value, 7));
     };
     departure.onchange();
 }

@@ -1,4 +1,5 @@
 import {getTerrain} from './terrain.js';
+import {addDaysToISO} from './date-controls.js';
 const q=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const stage=q('.stage'), modal=q('#viewer'), box=q('#viewContent');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -131,7 +132,7 @@ if(form){
  f.budget.value=15000*f.days.value*f.travellers.value;
  if(kind!=='plan'){
  e.preventDefault();
- location.href='/search?'+new URLSearchParams({type:kind,destination:'Japan',departure:f.departure.value,return:new Date(f.departure.valueAsNumber+(f.days.value-1)*86400000).toISOString().slice(0,10),travellers:f.travellers.value});
+ location.href='/search?'+new URLSearchParams({type:kind,destination:'Japan',departure:f.departure.value,return:addDaysToISO(f.departure.value,f.days.value-1),travellers:f.travellers.value});
  }
  };
  q('[data-days-full]').onclick=e=>{e.preventDefault();open('Seven days in Japan');[...all('#days button').map(b=>b.dataset.info),'Nara and the temple gardens','Return to Tokyo and departure'].forEach((day,i)=>add('p','Day '+(i+1)+' · '+day));add('button','Customize itinerary',()=>{modal.close();form.scrollIntoView();form.elements.days.focus()})};
@@ -179,3 +180,4 @@ async function displayModel(name){
  }
 }
 all('[data-model]').forEach(b=>b.onclick=()=>displayModel(b.dataset.model));
+

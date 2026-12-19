@@ -1,7 +1,7 @@
 @extends('layouts.voy')
 @section('hero')
 <script src="/geo.js"></script>
-<x-pano title="Countries Directory" photo="atlas" tag="Explore the world" desc="Discover countries, cultures and experiences across every continent. Find your next destination with IndiYatra."><x-slot:actions><input id="lookup" type="search" placeholder="Search a country, e.g. Japan, France, India…" aria-label="Country"></x-slot:actions></x-pano>
+<x-pano title="Countries Directory" photo="atlas" tag="Explore the world" desc="Discover countries, cultures and experiences across every continent. Find your next destination with IndYatra."><x-slot:actions><input id="lookup" type="search" placeholder="Search a country, e.g. Japan, France, India…" aria-label="Country"></x-slot:actions></x-pano>
 @endsection
 @section('content')
 <div class="vtabs">@foreach(['All Continents','Asia','Europe','Africa','North America','South America','Oceania','Antarctica'] as $r)<button data-region="{{ $loop->first?'':$r }}" @class(['vactive'=>$loop->first])><x-glyph :name="['Globe','Mountain','Landmark','Sun','Map','Trees','Waves','Snowflake'][$loop->index]"/>{{ $r }}</button>@endforeach</div>

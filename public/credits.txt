@@ -1,4 +1,4 @@
-IndiYatra media credits
+IndYatra media credits
 
 Earth day map and cloud textures by Solar System Scope
 https://www.solarsystemscope.com/textures/
@@ -13,7 +13,8 @@ Source URLs are listed in photo-sources.json.
 Icons by Lucide and Feather contributors
 See travel-icons-LICENSE.txt for license and copyright notices.
 
-Additional photographs and geographic data from the supplied IndiYatra archive.
+Additional photographs and geographic data from the supplied IndYatra archive.
+
 
 Japan elevation mesh derived from Mapzen Terrain Tiles, accessed 17 December 2026.
 https://registry.opendata.aws/terrain-tiles/
@@ -27,5 +28,7 @@ Elevations are exaggerated for the miniature. Okinawa is inset.
 Additional generated illustrations for the travel demo include the cloud deck, destination cards, hotel interiors, bus and train variants, and private aviation image. The aircraft, cabin furnishings, controls and animation are rendered locally with Three.js.
 
 Generated scenery for the updated travel layouts includes atlas.jpg, cumulus.jpg, ladakh.jpg, lavender-fields.jpg, matterhorn.jpg and lagoon.jpg. The bus and train geometry, controls and animation are rendered with Three.js.
+
+Photorealistic Earth-from-space hero background on /Home was generated for the project and is stored as earth-space-hero.png.
 
 Generated sky panorama, coach window material, masonry, road and rail bed textures for the procedural transport viewers. The models and camera paths are implemented locally with Three.js.

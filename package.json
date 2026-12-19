@@ -19,6 +19,9 @@
     },
     "dependencies": {
         "@fontsource/manrope": "https://registry.npmjs.org/@fontsource/manrope/-/manrope-5.3.0.tgz",
+        "bootstrap": "^5.3.9",
+        "bootstrap-datepicker": "^1.10.1",
+        "jquery": "^3.8.0",
         "lucide": "^0.468.0",
         "three": "^0.181.2"
     }

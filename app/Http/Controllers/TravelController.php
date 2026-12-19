@@ -17,6 +17,13 @@ class TravelController extends Controller
         return view('home');
     }
 
+    public function homeWithGlobe(): View
+    {
+        return view('home', [
+            'globeDestinations' => Destination::orderBy('name')->get(),
+        ]);
+    }
+
     public function explore(): View
     {
         return view('journey.index', ['scene' => 1, 'destinations' => Destination::orderBy('name')->get()]);

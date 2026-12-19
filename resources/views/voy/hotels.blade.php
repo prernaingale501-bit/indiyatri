@@ -1,6 +1,6 @@
 @extends('layouts.voy')
 @section('hero')
-<x-pano photo="lagoon" tag="IndiYatra Hotels" title="Find & Book Hotels Worldwide" desc="From luxury resorts to cozy city stays, discover great places to stay."><x-slot:actions><div class="vrow"><x-glyph name="BedDouble"/> Wide selection <x-glyph name="ShieldCheck"/> Secure booking <x-glyph name="Headphones"/> Travel support</div></x-slot:actions><div class="stay-scenes" aria-label="Hotel scenery">@foreach(['lagoon'=>'Oceanfront','balipool'=>'Resorts','suitehero'=>'Suites'] as $stayPhoto=>$name)<button data-stay-scene="{{ $stayPhoto }}" aria-pressed="{{ $loop->first?'true':'false' }}">{{ $name }}</button>@endforeach</div></x-pano>
+<x-pano photo="lagoon" tag="IndYatra Hotels" title="Find & Book Hotels Worldwide" desc="From luxury resorts to cozy city stays, discover great places to stay."><x-slot:actions><div class="vrow"><x-glyph name="BedDouble"/> Wide selection <x-glyph name="ShieldCheck"/> Secure booking <x-glyph name="Headphones"/> Travel support</div></x-slot:actions><div class="stay-scenes" aria-label="Hotel scenery">@foreach(['lagoon'=>'Oceanfront','balipool'=>'Resorts','suitehero'=>'Suites'] as $stayPhoto=>$name)<button data-stay-scene="{{ $stayPhoto }}" aria-pressed="{{ $loop->first?'true':'false' }}">{{ $name }}</button>@endforeach</div></x-pano>
 @endsection
 @section('content')
 @include('voy.query',['type'=>'hotel'])

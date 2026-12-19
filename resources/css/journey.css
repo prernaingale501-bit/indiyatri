@@ -222,8 +222,10 @@
 .stage .lookup{font-size:22px}
 .v4 .tower,.v5 .tower{border-radius:25px}
 .stage .tower{z-index:4}
+.stage.home-world{min-height:795px!important}
 @media(max-width:759px){
 :scope .stage{width:390px!important;min-height:0!important}
+.stage.home-world{min-height:0!important}
 .stage .skybar{position:absolute;top:10px;left:10px;width:370px;height:48px;gap:10px;font-size:12px;padding:0 12px}
 .stage .skybar>a:not(.skybrand,.portrait),.stage .skybar [data-alerts]{display:none}
 .stage .skybrand{font-size:17px}
@@ -508,3 +510,66 @@
 .asia-banner{background:linear-gradient(90deg,#def4ff,transparent),url('/images/travel/liberty.jpg') center/cover;margin:3%;padding:4%;border-radius:2em}
 .journey .asia-banner p{margin:1em 0}
 @media(max-width:759px){.asia-tabs{margin-top:-30px;font-size:14px}.asia-banner{background:#dff3fa}}
+
+@media(min-width:760px){
+.journey .stage.v1 .sky{height:710px}
+.journey .stage.v1.home-world{min-height:710px!important}
+.journey .stage.v1 .planet{top:145px;width:520px}
+.journey .stage.v1 .sphere{width:250px;height:250px;margin-inline:auto}
+.journey .stage.v1 .world-tools{top:10px}
+.journey .stage.v1 .halo{margin-top:34px}
+}
+
+body.home-globe{background:#f6f8ff;overflow-x:hidden}
+body.home-globe .journey .stage.v1 .sky{height:615px;background:linear-gradient(90deg,#03172dd9 0%,#062747a8 34%,#092b4c4a 68%,#071d3659 100%),linear-gradient(0deg,#031a2aa1,transparent 58%),url('/images/travel/earth-space-hero.png') center 62%/cover,#061a34}
+body.home-globe .journey .stage.v1.home-world{min-height:615px!important}
+body.home-globe .journey .stage.v1 .sky:after{background:linear-gradient(transparent 83%,#f8faff 100%)}
+body.home-globe .journey .stage.v1 .sky-copy{left:86px;top:128px;width:520px;font-size:17px}
+body.home-globe .journey .stage.v1 .sky-copy>small{font-size:13px;letter-spacing:.2em}
+body.home-globe .journey .stage.v1 .sky-copy h1{font-size:54px;line-height:1.02;margin:22px 0 12px;letter-spacing:-.05em}
+body.home-globe .journey .stage.v1 .sky-copy h1 em{color:#25dce5;font-style:normal}
+body.home-globe .journey .stage.v1 .sky-copy>p{font-size:17px;line-height:1.45;max-width:490px;margin:0;color:#f6fbff}
+body.home-globe .home-hero-actions{display:flex;align-items:center;gap:14px;margin-top:20px}
+body.home-globe .home-hero-actions a,body.home-globe .home-hero-actions button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:1px solid #ecffff;border-radius:32px;background:linear-gradient(110deg,#48f3f0,#07c5d2);color:#00334b;font:800 16px/1.2 Manrope,sans-serif;text-decoration:none;box-shadow:0 6px 18px #00b7d34a}
+body.home-globe .home-hero-actions button{background:#07284e90;color:white}
+body.home-globe .home-hero-actions .glyph{width:20px;height:20px}
+body.home-globe .home-hero-stats{display:flex;align-items:center;gap:0;margin-top:30px;color:white}
+body.home-globe .home-hero-stats span{display:grid;grid-template-columns:36px auto;grid-template-rows:auto auto;align-items:center;column-gap:9px;padding:0 24px;border-right:1px solid #ffffff65}
+body.home-globe .home-hero-stats span:first-child{padding-left:0}
+body.home-globe .home-hero-stats span:last-child{border:0}
+body.home-globe .home-hero-stats .glyph{grid-row:1/3;width:30px;height:30px}
+body.home-globe .home-hero-stats b{font-size:20px;line-height:1.15}
+body.home-globe .journey .stage.v1 .home-hero-stats small{font-size:12px;line-height:1.2;letter-spacing:0;font-weight:500}
+body.home-globe .journey .stage.v1 .planet{top:145px;left:560px;width:520px}
+body.home-globe .journey .stage.v1 .sphere{width:250px;height:250px;margin-inline:auto}
+body.home-globe .journey .stage.v1 .halo,body.home-globe .journey .stage.v1 .world-tools,body.home-globe .journey .stage.v1 .planet>p{display:none}
+body.home-globe .journey .stage.v1 .spotlight{left:auto;right:4vw;top:118px;width:min(400px,32vw);height:432px;padding:215px 28px 18px;border:1px solid #fff;background:#f8fbff;color:#0a1733;border-radius:32px;box-shadow:0 12px 32px #05264b31}
+body.home-globe .journey .stage.v1 .spotlight .postcard{inset:12px;width:calc(100% - 24px);height:196px;border-radius:20px;overflow:hidden;mask-image:none}
+body.home-globe .journey .stage.v1 .spotlight .postcard img{object-position:center 53%}
+body.home-globe .journey .stage.v1 .featured-badge{position:absolute;z-index:2;top:26px;left:28px;padding:7px 12px;border-radius:18px;background:#073e68d9;color:white;font-size:12px;font-weight:800}
+body.home-globe .journey .stage.v1 .spotlight .switch{top:128px;left:12px;right:12px;justify-content:space-between;pointer-events:none}
+body.home-globe .journey .stage.v1 .spotlight .switch button{pointer-events:auto;background:#06395eeb;color:white;border-color:#fff;width:34px;height:34px}
+body.home-globe .journey .stage.v1 .spotlight #saveCountry{position:absolute;top:-112px;right:2px;margin:0;background:white;color:#e63859;border:0;width:36px;height:36px}
+body.home-globe .journey .stage.v1 .spotlight .play{display:none}
+body.home-globe .journey .stage.v1 .spotlight h2{font-size:29px;line-height:1.1;gap:8px;margin:0 0 6px}
+body.home-globe .journey .stage.v1 .spotlight p{font-size:15px;line-height:1.25;min-height:0;margin:4px 0 10px}
+body.home-globe .journey .stage.v1 .spotlight .numbers{padding:7px 0 5px;font-size:11px;border-top:1px solid #d6e0eb;border-color:#d6e0eb}
+body.home-globe .journey .stage.v1 .spotlight .numbers .glyph{width:19px;height:19px;margin-bottom:3px}
+body.home-globe .journey .stage.v1 .spotlight .numbers b{font-size:13px}
+body.home-globe .journey .stage.v1 .spotlight>a{margin-top:6px;padding:10px 18px;background:linear-gradient(160deg,#007987,#00536e);border:0;font-size:15px}
+body.home-globe main.vwrap{width:min(92%,1440px)}
+body.home-globe .world-home-query{margin-top:-52px}
+body.home-globe .home-destinations{margin:28px 0 22px;color:#091633}
+body.home-globe .home-destinations-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+body.home-globe .home-destinations-heading h2{font-size:27px;margin:0;letter-spacing:-.03em}
+body.home-globe .home-destinations-heading a{color:#064664;font-size:14px;font-weight:700;text-decoration:none}
+body.home-globe .home-destination-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+body.home-globe .home-destination-card{position:relative;display:flex;align-items:end;min-width:0;aspect-ratio:1.62;overflow:hidden;padding:12px 14px;border-radius:15px;background:linear-gradient(0deg,#031c31e8,transparent 66%),var(--destination-image) center/cover;color:white;text-decoration:none;isolation:isolate}
+body.home-globe .home-destination-card:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#001c31bb,transparent 70%);z-index:-1}
+body.home-globe .home-destination-card span{display:grid;gap:3px}
+body.home-globe .home-destination-card b{font-size:17px}
+body.home-globe .home-destination-card small{font-size:12px;font-weight:600;letter-spacing:0}
+body.home-globe .home-destination-card i{position:absolute;right:13px;bottom:14px;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:white;color:#0a465f;font-size:25px;font-style:normal}
+@media(max-width:1350px){body.home-globe.vy .vbar{font-size:13px;padding-inline:2%;gap:5px}body.home-globe .vbar .vlogo{font-size:1.4em;margin-right:0;padding-right:1vw}body.home-globe .vbar .dropdown-toggle{padding-inline:.45em}body.home-globe .vbar>a:not(.vlogo,[aria-label]){padding-inline:.38em}}
+@media(max-width:1100px){body.home-globe .journey .stage.v1 .spotlight{left:auto;right:44px;width:360px}body.home-globe .journey .stage.v1 .planet{left:445px}body.home-globe .journey .stage.v1 .sky-copy{left:54px;width:420px}body.home-globe .journey .stage.v1 .sky-copy h1{font-size:46px}}
+@media(max-width:759px){body.home-globe .journey .stage.v1 .sky{height:auto;min-height:0;padding:90px 18px 26px;background-position:center;background-image:linear-gradient(90deg,#03172de8,#062747bb 60%,#092b4c77),url('/images/travel/earth-space-hero.png')}body.home-globe .journey .stage.v1 .sky-copy,body.home-globe .journey .stage.v1 .planet,body.home-globe .journey .stage.v1 .spotlight{position:relative;inset:auto;width:100%;margin:0}body.home-globe .journey .stage.v1 .sky-copy{font-size:15px}body.home-globe .journey .stage.v1 .sky-copy h1{font-size:39px}body.home-globe .journey .stage.v1 .sky-copy>p br{display:none}body.home-globe .home-hero-stats span{padding:0 9px;grid-template-columns:27px auto;column-gap:5px}body.home-globe .home-hero-stats b{font-size:15px}body.home-globe .home-hero-stats .glyph{width:23px;height:23px}body.home-globe .journey .stage.v1 .planet{order:2;height:250px;margin:15px auto 25px}body.home-globe .journey .stage.v1 .sphere{width:250px;height:250px}body.home-globe .journey .stage.v1 .spotlight{order:3;height:432px;max-width:400px;margin:0 auto;padding-top:215px}body.home-globe main.vwrap{width:94%}body.home-globe .home-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto}body.home-globe .home-destination-card:last-child{display:none}body.home-globe .home-destinations-heading h2{font-size:21px}body.home-globe .home-destinations-heading a{font-size:12px}}

@@ -13,6 +13,10 @@
 .vy button,.vy a,.vy summary{cursor:pointer;transition:filter .24s,translate .24s}
 .vy button:hover,.vy a:hover,.vy summary:hover{filter:brightness(1.1);translate:0 -2px}
 .vy input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),.vy select,.vy textarea{background:#fff;color:#08152d;border:1px solid #bfd4e4;border-radius:.6em;width:100%;padding:.68em;display:block;margin:.35em 0;font-weight:700;min-width:0}
+.vy select.form-select{padding:.5em 2.4em .5em .68em;background-color:#fff;background-position:right .7em center;background-size:16px 12px}
+.vy .datepicker-input{cursor:pointer}
+.vy .datepicker-dropdown{z-index:1100;border:1px solid #c9e5f7;border-radius:.85em;box-shadow:0 10px 28px #0a36552b;font:500 14px/1.4 Manrope,sans-serif}
+.vy .datepicker table tr td.active,.vy .datepicker table tr td.active:hover{background:linear-gradient(160deg,#00bdc5,#00637d);text-shadow:none}
 .vy label{display:block;font-weight:700}
 .vwrap{width:min(93%,1500px);margin:auto}
 .vrow,.vtabs,.vbar,.vlogo,.vbar summary,.vy .vbtn,.vtabs>*{display:flex;align-items:center;gap:var(--gap)}
@@ -21,6 +25,11 @@
 .vlogo{font-size:1.75em;font-weight:800;letter-spacing:-.04em;gap:.35em;margin-right:4vw}
 .vlogo .glyph{background:linear-gradient(135deg,#00dee0,#006375);fill:white;padding:.3em;border-radius:50%}
 .vbar a,.vbar summary{display:flex;gap:.5em;align-items:center;white-space:nowrap}
+.vbar .dropdown-toggle{display:flex;gap:.5em;align-items:center;white-space:nowrap;border:0;background:transparent;color:inherit;font:inherit;padding:.55em 1em;border-radius:2em}
+.vbar .dropdown-toggle:hover,.vbar .dropdown-toggle[aria-expanded=true]{background:#5dd8f740;box-shadow:inset 0 0 10px #fffa}
+.vbar .dropdown-menu{top:110%;left:0;max-height:78vh;overflow:auto;border:0;border-radius:1em;padding:.6em;box-shadow:0 9px 22px #002a5255;font:inherit}
+.vbar .dropdown-item{display:flex;gap:.5em;align-items:center;padding:.55em 1.3em;color:#063053;border-radius:.45em}
+.vbar .dropdown-item:hover{background:#dafaff;color:#063053}
 .vbar img{border:1px solid white;width:2.45em;aspect-ratio:1;object-fit:cover;border-radius:50%}
 .vbar summary{list-style:none;padding:.55em 1em;border-radius:2em}
 .vbar details:first-of-type summary,.vbar summary:hover{background:#5dd8f740;box-shadow:inset 0 0 10px #fffa}
@@ -47,6 +56,7 @@
 .vbox .glyph,.trust .glyph{color:var(--blue)}
 .vtabs{padding:.65em 1em;gap:.45em;margin-bottom:1.6em;overflow:auto}
 .vtabs>*{flex:1 0 auto;font-weight:700;justify-content:center;gap:.6em;padding:.68em;border-radius:.75em}
+.vy .vtabs .vactive .glyph{color:white}
 .vtabs.trust{background:none;border:none;box-shadow:none;margin:1.2em 0}
 .vtabs.trust .glyph{font-size:1.5em}
 .vphoto,.vbanner{position:relative;isolation:isolate;overflow:hidden;border-radius:1.08em}
@@ -68,6 +78,7 @@
 .vq label{display:flex;align-items:center;gap:.65em;border:1px solid #c9d9e7;background:white;padding:.52em .78em;border-radius:.65em;flex:1}
 .vq label span{flex:1;min-width:0;font-size:.85em}
 .vy .vq :is(input:not([type=hidden]),select){padding:0;margin:0;border:0;font-size:1.17em;text-overflow:ellipsis}
+.vy .vq select.form-select{padding:.06em 2.2em .06em .12em;background-color:transparent;background-position:right .25em center;background-size:13px 10px}
 .vq .vrow{gap:.5em;align-items:stretch}
 .vq .vbtn{border-radius:.6em;padding:.7em 1em}
 .vq [data-reverse]{border-radius:50%;align-self:center;box-shadow:0 2px 10px #02385144;background:white;color:teal;padding:.4em .64em;margin:0 -1.45em;z-index:1}
@@ -98,6 +109,9 @@
 @media(min-width:761px){.vcountry .vcopy{width:31%}.vcountry h1{font-size:3.1vw}.vcountry .vbtn{padding:.7em 1em}.vcountry{padding:6vw 0 4.4vw}.vcountry .vstack{gap:.35em}.vcountry .vbox label{font-size:.89em}.vcountry .vrow{gap:.7em}}
 .vy .vbar>a:last-child img{object-position:50% 26%}
 .vy .vbar{max-height:64px}
+.vy .journey .stage .lookup-box{display:flex;align-items:center;width:min(415px,100%);height:47px;margin:30px 0 41px;padding:0 16px}
+.vy .journey .stage .lookup-box input{display:block;flex:1;width:1%;min-width:0;margin:0;padding:9px 0;border:0;border-radius:0;background:transparent;color:#153653;box-shadow:none}
+.world-home-query{position:relative;z-index:8;margin-top:-52px}
 .vy .vgrid .vbox a.vbtn{font-size:.95em}
 .vy .voption{cursor:pointer}.vy .voption:has(:checked){background:linear-gradient(125deg,#efffff,#b2f6f6);border-color:teal}
 .vrows{max-height:26vw;min-height:260px;overflow:auto;padding:1em;border:2px solid #ccd7e4;border-radius:3em 3em 1em 1em;background:#f7fbff;box-shadow:inset 0 0 18px #8797b787}
@@ -433,7 +447,7 @@ aside .compact-jet output{top:54px}
 .vcraft .jet-classes{background:#1f1711bf}
 .vcraft:fullscreen .jet-classes{top:90px}
 .vcraft:fullscreen output{font-size:15px;padding:.78em 2em;left:50%;right:auto;transform:translateX(-50%);top:32px;letter-spacing:.04em;background:#21190ed1}
-.vcraft:fullscreen output:before{content:'INDIYATRA   /   ';font-size:.7em;color:#ffbd73;letter-spacing:.22em}
+.vcraft:fullscreen output:before{content:'IndYatra   /   ';font-size:.7em;color:#ffbd73;letter-spacing:.22em}
 .vcraft:fullscreen .jet-tip{padding:15px 24px;border-radius:16px}
 .vcraft:fullscreen .jet-tip strong{font-size:26px}
 .vcraft:fullscreen .jet-tip span{font-size:14px}

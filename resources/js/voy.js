@@ -1,3 +1,4 @@
+import {addDaysToISO,daysBetweenISO,setDateInput,setDateMinimum} from './date-controls.js'
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 // Apply the same Indian grouping to server-rendered prices and interactive estimates.
 const priceNodes=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT)
@@ -10,7 +11,7 @@ if(form){
  const {origin,destination,departure,return:end}=form.elements
  if(origin)q('[data-reverse]').onclick=()=>[origin.value,destination.value]=[destination.value,origin.value]
  if(end){
- departure.onchange=()=>{end.min=departure.value;if(end.value&&end.value<end.min)end.valueAsNumber=departure.valueAsNumber+604800000}
+ departure.onchange=()=>{setDateMinimum(end,departure.value);if(end.value&&end.value<departure.value)setDateInput(end,addDaysToISO(departure.value,7))}
  departure.onchange()
  }
  all('[data-method]').forEach(btn=>btn.onclick=()=>{
@@ -81,7 +82,7 @@ if(choice){
  function sync(){
  const room=q('[name=room]:checked'),rate=+choice.dataset.base+(room?+room.dataset.price:0)
  let units=+f.travellers.value
- if(room)units=Math.ceil(units/2)*Math.max(1,(f.return.valueAsNumber-f.departure.valueAsNumber)/86400000)
+ if(room)units=Math.ceil(units/2)*Math.max(1,daysBetweenISO(f.departure.value,f.return.value))
  const total=Math.round(rate*(1+Number(f.fare?.value||0)*.5))*units+all('[data-seat-cost]:checked').reduce((sum,el)=>sum+Number(el.dataset.seatCost)*units,0)
  q('[data-amount]').textContent=Number.isFinite(total)?'₹'+total.toLocaleString('en-IN'):'Choose dates'
  if(f.berth)q('[data-deck]').textContent=({U:'Upper',L:'Lower',M:'Middle'})[f.berth.value[0]]+(f.coach?' berth':' deck · Sleeper')
@@ -92,7 +93,7 @@ if(choice){
   q('[data-weight]').textContent=[20,40,50][f.fare.value]+' kg'
  }
  all('[data-berth]').forEach(b=>b.classList.toggle('chosen',b.dataset.berth===f.berth.value))
- if(f.return)f.return.min=f.departure.value
+ if(f.return)setDateMinimum(f.return,f.departure.value)
  }
  all('[data-berth]').forEach(b=>b.onclick=()=>{f.berth.value=b.dataset.berth;sync()})
  if(f.seat){
@@ -310,3 +311,4 @@ if(sleeper){
  }
  sleeper.querySelector('[data-sleep-full]').onclick=()=>document.fullscreenElement?document.exitFullscreen():sleeper.requestFullscreen()
 }
+

@@ -1,4 +1,5 @@
 import {savedPath} from './saved.js'
+import {daysBetweenISO} from './date-controls.js'
 const $=selector=>document.querySelector(selector);
 const all=selector=>[...document.querySelectorAll(selector)];
 const viewer=$('#viewer'), content=$('#viewContent');
@@ -132,7 +133,7 @@ if(selection&&$('[data-estimate]')){
     const update=()=>{
         let total=Number(selection.dataset.rate);
         if(f.room){
-            const nights=(f.return.valueAsNumber-f.departure.valueAsNumber)/86400000;
+            const nights=daysBetweenISO(f.departure.value,f.return.value);
             f.return.setCustomValidity(nights>0?'':'Choose a later check-out date.');
             total=(total+[0,6000,29500,92500][f.room.value])*Math.max(1,nights)*Math.ceil(f.travellers.value/2);
             $('[data-selected]').textContent=$('[name=room]:checked').nextElementSibling.textContent;
@@ -236,3 +237,4 @@ $('[data-copyref]')?.addEventListener('click',async e=>{
     try{await navigator.clipboard.writeText(b.dataset.copyref);b.textContent='Copied'}
     catch{open('Booking reference');content.append(b.dataset.copyref)}
 });
+

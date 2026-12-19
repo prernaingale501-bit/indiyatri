@@ -1,6 +1,6 @@
 @extends('layouts.voy')
 @section('hero')
-<x-pano photo="cumulus" tag="IndiYatra Flights" title="Book Flights Worldwide" desc="Compare flights, find great fares, and travel around the world with ease."><x-slot:actions><div class="vrow"><x-glyph name="Globe"/> Global routes <x-glyph name="ShieldCheck"/> Flexible booking <x-glyph name="Headphones"/> Travel support</div></x-slot:actions><div class="jet-stage">@include('bookings.aircraft',['compact'=>true,'heroJet'=>true])</div></x-pano>
+<x-pano photo="cumulus" tag="IndYatra Flights" title="Book Flights Worldwide" desc="Compare flights, find great fares, and travel around the world with ease."><x-slot:actions><div class="vrow"><x-glyph name="Globe"/> Global routes <x-glyph name="ShieldCheck"/> Flexible booking <x-glyph name="Headphones"/> Travel support</div></x-slot:actions><div class="jet-stage">@include('bookings.aircraft',['compact'=>true,'heroJet'=>true])</div></x-pano>
 @endsection
 @section('content')
 @include('voy.query',['type'=>'flight'])

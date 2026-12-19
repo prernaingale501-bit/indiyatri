@@ -7,6 +7,6 @@ $search=fn($type)=>route('search',['type'=>$type,'destination'=>'Japan','departu
 @endphp
 <link rel="author" href="/credits.txt">
 <script src="/geo.js"></script>
-<div class="stage v{{ $scene }} {{ request()->is('world')?'asia-view':'' }}" data-width="{{ $width }}" style="width:{{ $width }}px;min-height:{{ $height }}px">
+<div class="stage v{{ $scene }} {{ request()->routeIs('world','home','home.globe')?'asia-view':'' }} {{ request()->routeIs('home','home.globe')?'home-world':'' }}" data-width="{{ $width }}" style="width:{{ $width }}px;min-height:{{ $height }}px">
 @include($scene===1?'journey.world':'journey.japan')
 </div>

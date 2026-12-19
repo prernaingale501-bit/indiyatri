@@ -39,7 +39,7 @@ export function startGround(canvas) {
  const sign=document.createElement('canvas')
  sign.width=512;sign.height=128
  const ctx=sign.getContext('2d')
- ctx.font='800 87px sans-serif';ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText('IndiYatra',256,96)
+ ctx.font='800 87px sans-serif';ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText('IndYatra',256,96)
  const branding=new T.MeshBasicMaterial({map:new T.CanvasTexture(sign),transparent:true})
  const count=rail?3:1
  for(let car=0;car<count;car++){

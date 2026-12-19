@@ -7,6 +7,7 @@ use App\Http\Controllers\TravelController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [TravelController::class, 'home'])->name('home');
+Route::get('/Home', [TravelController::class, 'homeWithGlobe'])->name('home.globe');
 Route::get('/explore', [TravelController::class, 'explore'])->name('explore');
 Route::get('/destinations/{destination}', [TravelController::class, 'destination'])->name('destinations.show');
 Route::get('/search', [TravelController::class, 'search'])->name('search');

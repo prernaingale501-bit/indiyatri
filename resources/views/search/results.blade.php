@@ -15,7 +15,7 @@ $map=$hotel&&strtolower($city)==='bali';
  'train'=>['Book Trains Across India','trainhero','Compare train tickets, preview your compartment and choose your berth.'],
  default=>[ucfirst($search['type']).' options in '.$city,'atlas','Choose a journey for your dates.']};
 @endphp
-<x-pano :photo="$photo" :title="$heading" :desc="$sub" tag="Book with IndiYatra"><x-slot:actions><div class="vrow"><x-glyph name="CalendarDays"/>Flexible Dates　 <x-glyph name="ShieldCheck"/> Easy Booking　 <x-glyph name="BellRing"/> Travel Support</div></x-slot:actions>
+<x-pano :photo="$photo" :title="$heading" :desc="$sub" tag="Book with IndYatra"><x-slot:actions><div class="vrow"><x-glyph name="CalendarDays"/>Flexible Dates　 <x-glyph name="ShieldCheck"/> Easy Booking　 <x-glyph name="BellRing"/> Travel Support</div></x-slot:actions>
 @if($flight)<div class="jet-stage">@include('bookings.aircraft',['heroJet'=>true,'compact'=>true])</div>
 @elseif(in_array($search['type'],['bus','train']))
 <div class="ground-stage"><canvas data-ground="{{ $search['type'] }}" aria-label="Drag to rotate the {{ $search['type'] }}"></canvas><div class="ground-tools"><button data-drive aria-label="Pause movement"><x-glyph name="Pause"/></button><button data-angle>Side view</button><button data-home-angle aria-label="Reset camera"><x-glyph name="RotateCcw"/></button><button data-ground-full aria-label="Fullscreen"><x-glyph name="Maximize"/></button></div></div>
@@ -85,6 +85,6 @@ $map=$hotel&&strtolower($city)==='bali';
 @if($flight)
 <section class="vbanner" style="--bg:url(/images/travel/flight.jpg)"><h2>Need a Different Date?</h2><p>View fares for nearby dates and find a better deal.</p><a class="vbtn" href="#week">Explore Fare Calendar →</a></section>
 @elseif($search['type']==='bus')
-<section class="vbanner" style="--bg:url(/images/travel/bushero.jpg)"><h2>Plan Your Bus Journey<br>with IndiYatra</h2><a class="vbtn" href="/buses">Explore Bus Routes →</a></section>
+<section class="vbanner" style="--bg:url(/images/travel/bushero.jpg)"><h2>Plan Your Bus Journey<br>with IndYatra</h2><a class="vbtn" href="/buses">Explore Bus Routes →</a></section>
 @endif
 @endsection

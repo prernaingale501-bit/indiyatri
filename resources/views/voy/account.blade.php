@@ -1,6 +1,6 @@
 @extends('layouts.voy')
 @section('hero')
-<x-pano title="Your IndiYatra Account" tag="My Account" photo="swiss" desc="Manage your profile, travellers, preferences, and account settings."/>
+<x-pano title="Your IndYatra Account" tag="My Account" photo="swiss" desc="Manage your profile, travellers, preferences, and account settings."/>
 @endsection
 @section('content')
 <div class="vsplit" style="--cols:1fr 3.55fr">

@@ -38,13 +38,13 @@ class DatabaseSeeder extends Seeder
             [$indonesia, 'flight', 'IndiGo', 'Mumbai to Bali', 'Mumbai', 'Bali', 24900, 'flight-wing.webp', ['departure_time' => '06:10', 'arrival_time' => '16:15', 'duration' => '7h 35m', 'stops' => '1 stop', 'class' => 'Economy']],
             [$switzerland, 'flight', 'Emirates', 'Mumbai to Zurich', 'Mumbai', 'Zurich', 47900, 'flight-wing.webp', ['departure_time' => '04:25', 'arrival_time' => '13:20', 'duration' => '12h 25m', 'stops' => '1 stop', 'class' => 'Economy']],
             [$india, 'flight', 'Vistara', 'Mumbai to Delhi', 'Mumbai', 'Delhi', 4500, 'flight-wing.webp', ['departure_time' => '08:15', 'arrival_time' => '10:25', 'duration' => '2h 10m', 'stops' => 'Nonstop', 'class' => 'Economy']],
-            [$indonesia, 'hotel', 'IndiYatra Select', 'Ocean View Retreat', null, 'Bali', 18500, 'resort.webp', ['rating' => '4.8', 'room' => 'Ocean view king', 'amenities' => ['Breakfast', 'Pool', 'Airport transfer']]],
-            [$switzerland, 'hotel', 'IndiYatra Select', 'Alpine Boutique Stay', null, 'Lucerne', 14200, 'resort2.webp', ['rating' => '4.7', 'room' => 'Mountain balcony', 'amenities' => ['Breakfast', 'Station transfer', 'Lake view']]],
-            [$japan, 'hotel', 'IndiYatra Select', 'Tokyo City View', null, 'Tokyo', 12800, 'resort3.webp', ['rating' => '4.6', 'room' => 'City view queen', 'amenities' => ['Breakfast', 'Metro nearby', 'Late check-in']]],
-            [$japan, 'package', 'IndiYatra Journeys', 'Japan in bloom', 'India', 'Japan', 129999, 'japan-hero.webp', ['days' => 7, 'theme' => 'Culture · Rail · Nature']],
-            [$indonesia, 'package', 'IndiYatra Journeys', 'Bali, at your own pace', 'India', 'Indonesia', 54999, 'bali.webp', ['days' => 6, 'theme' => 'Beaches · Wellness']],
-            [$switzerland, 'package', 'IndiYatra Journeys', 'Swiss alpine escape', 'India', 'Switzerland', 159999, 'swiss.webp', ['days' => 8, 'theme' => 'Rail · Mountains']],
-            [$india, 'package', 'IndiYatra Journeys', 'Royal Rajasthan', 'Mumbai', 'Rajasthan', 34999, 'india.webp', ['days' => 5, 'theme' => 'Heritage · Culture']],
+            [$indonesia, 'hotel', 'IndYatra Select', 'Ocean View Retreat', null, 'Bali', 18500, 'resort.webp', ['rating' => '4.8', 'room' => 'Ocean view king', 'amenities' => ['Breakfast', 'Pool', 'Airport transfer']]],
+            [$switzerland, 'hotel', 'IndYatra Select', 'Alpine Boutique Stay', null, 'Lucerne', 14200, 'resort2.webp', ['rating' => '4.7', 'room' => 'Mountain balcony', 'amenities' => ['Breakfast', 'Station transfer', 'Lake view']]],
+            [$japan, 'hotel', 'IndYatra Select', 'Tokyo City View', null, 'Tokyo', 12800, 'resort3.webp', ['rating' => '4.6', 'room' => 'City view queen', 'amenities' => ['Breakfast', 'Metro nearby', 'Late check-in']]],
+            [$japan, 'package', 'IndYatra Journeys', 'Japan in bloom', 'India', 'Japan', 129999, 'japan-hero.webp', ['days' => 7, 'theme' => 'Culture · Rail · Nature']],
+            [$indonesia, 'package', 'IndYatra Journeys', 'Bali, at your own pace', 'India', 'Indonesia', 54999, 'bali.webp', ['days' => 6, 'theme' => 'Beaches · Wellness']],
+            [$switzerland, 'package', 'IndYatra Journeys', 'Swiss alpine escape', 'India', 'Switzerland', 159999, 'swiss.webp', ['days' => 8, 'theme' => 'Rail · Mountains']],
+            [$india, 'package', 'IndYatra Journeys', 'Royal Rajasthan', 'Mumbai', 'Rajasthan', 34999, 'india.webp', ['days' => 5, 'theme' => 'Heritage · Culture']],
         ];
 
         foreach ([['Goa', $india, 5200], ['Bali', $indonesia, 36240]] as [$city,$country,$base]) {

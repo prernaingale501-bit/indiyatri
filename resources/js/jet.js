@@ -40,7 +40,7 @@ export function buildJet(scene,inputs){
   for(let j=0;j<4;j++){
    ctx.beginPath();ctx.moveTo(147+j*58,650+j*13);ctx.lineTo(200+j*58,667+j*13);ctx.lineTo(238+j*58,703+j*9);ctx.lineTo(188+j*58,697+j*9);ctx.fill()
   }
-  ctx.translate(1040,720);ctx.scale(sign,1);ctx.font='bold 90px Arial';ctx.textAlign='center';ctx.fillText('IndiYatra',0,0);ctx.restore()
+  ctx.translate(1040,720);ctx.scale(sign,1);ctx.font='bold 90px Arial';ctx.textAlign='center';ctx.fillText('IndYatra',0,0);ctx.restore()
  }
  // Fine panel joints on the aluminum skin.
  ctx.fillStyle='rgba(35,52,75,.16)'
@@ -217,7 +217,7 @@ export function buildJet(scene,inputs){
  const pen=screen.getContext('2d')
  const bg=pen.createLinearGradient(0,0,0,160);bg.addColorStop(0,'#142641');bg.addColorStop(1,'#007c92')
  pen.fillStyle=bg;pen.fillRect(0,0,256,160)
- pen.fillStyle='white';pen.font='bold 32px sans-serif';pen.textAlign='center';pen.fillText('IndiYatra',128,85)
+ pen.fillStyle='white';pen.font='bold 32px sans-serif';pen.textAlign='center';pen.fillText('IndYatra',128,85)
  pen.font='13px sans-serif';pen.fillText('W E L C O M E',128,113)
  display.map=new T.CanvasTexture(screen);display.map.colorSpace=T.SRGBColorSpace;display.emissiveMap=display.map
  display.emissive.setHex(0x6698ae)

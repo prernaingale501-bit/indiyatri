@@ -115,4 +115,21 @@ class TravelFlowTest extends TestCase
             $this->get('/destinations/japan?view='.$mode)->assertOk()->assertSee($label)->assertSee('id="cities"', false)->assertDontSee('/images/mockups/')->assertSee('data-relief', false);
         }
     }
+
+    public function test_home_globe_route_keeps_root_homepage_unchanged(): void
+    {
+        $this->get('/Home')->assertOk()
+            ->assertSee('body data-screen="Home" class="vy"', false)
+            ->assertSee('id="earth"', false)
+            ->assertSee('Search Flights')
+            ->assertSee('Travel Offers for Your Next Trip')
+            ->assertSee('Curated Holidays for Every Traveller');
+
+        $this->get('/')->assertOk()
+            ->assertSee('data-scenery="atlas"', false)
+            ->assertSee('href="/Home"', false)
+            ->assertSee('Search Flights')
+            ->assertSee('Travel Offers for Your Next Trip')
+            ->assertDontSee('id="earth"', false);
+    }
 }

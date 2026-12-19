@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-datepicker/dist/css/bootstrap-datepicker3.min.css';
 @import './base.css';
 @import './travel.css';
 @import './interactions.css';
