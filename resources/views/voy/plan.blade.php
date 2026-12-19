@@ -1,0 +1,7 @@
+<form class="vbox vstack" action="/planner" method="post">@csrf<h3>Plan Your {{ $place }} Trip</h3>
+<div class="vrow"><b class="current-plan">Itinerary</b><a href="/search?type=flight&origin={{ in_array($place,['Switzerland','Indonesia'])?'Mumbai':'Delhi' }}&destination={{ ['Japan'=>'Tokyo','Indonesia'=>'Bali','Switzerland'=>'Zurich','India'=>'Goa','France'=>'Paris'][$place]??$place }}">Flights</a><a href="/search?type=hotel&destination={{ ['Japan'=>'Tokyo','Indonesia'=>'Bali','Switzerland'=>'Lucerne'][$place]??$place }}">Hotels</a><a href="/search?type=package&destination={{ $place==='Tokyo'?'Japan':$place }}">Packages</a></div>
+<input type="hidden" name="destination" value="{{ $place }}"><input type="hidden" name="pace" value="balanced"><input type="hidden" name="budget" value="150000">
+<label><x-glyph name="CalendarDays"/> Duration<select name="days">@foreach([7,3,5,10,14] as $days)<option value="{{ $days }}">{{ $days }} Days</option>@endforeach</select></label>
+<label><x-glyph name="Users"/> Travellers<select data-group>@foreach(range(1,9) as $n)<option @selected($n===2)>{{ $n }} adults</option>@endforeach</select></label>
+<label><x-glyph name="CalendarDays"/> Travel Date<input type="date" data-start value="{{ now()->addMonth()->toDateString() }}"></label><input type="hidden" name="prompt">
+<button class="vbtn">Create Itinerary ✧</button><a href="/planner?destination={{ $place }}">Or customize manually →</a></form>

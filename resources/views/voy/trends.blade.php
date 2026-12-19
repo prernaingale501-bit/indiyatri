@@ -1,0 +1,2 @@
+<x-deck title="Trending Countries to Explore" href="/countries" :cards="[['Japan','fujilake','/country/japan','Ancient culture & modern wonders'],['Italy','italy','/search?type=package&destination=Italy','History, art & cuisine'],['France','paris','/country/france','Romance and landmarks'],['Switzerland','swissrail','/country/switzerland','Alpine beauty & scenic journeys'],['United States','america','/search?type=package&destination=United+States','Iconic cities & landscapes']]"/>
+@include('voy.landmarks')

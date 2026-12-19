@@ -1,0 +1,705 @@
+.vy{--blue:#008795;--pad:clamp(12px,1.45vw,24px);--gap:clamp(10px,1.15vw,20px);background:linear-gradient(135deg,#e7f5ff,#fff 48%,#ecf7ff);font:500 clamp(13px,1.1vw,17px)/1.38 Manrope,sans-serif;color:#070d31;accent-color:var(--blue)}
+.vy :where(div,form,section,article,aside,label){min-width:0}
+.vy [hidden]{display:none!important}
+.vy h1,.vy h2,.vy h3,.vy b,.vy strong{font-family:Manrope,sans-serif;font-weight:800;color:inherit}
+.vy h1{font-size:clamp(34px,3.85vw,65px);line-height:1.04;margin:.18em 0}
+.vy h2{font-size:clamp(20px,1.95vw,34px);margin:1.22em 0 .72em}
+.vy h2:first-child,.vy h3:first-child{margin-top:0}
+.vy h3{font-size:1.25em;margin:.6em 0}
+.vy p{color:inherit;margin:.5em 0 1em}
+.vy h2 a,.vy .vlink{color:#006479;font-size:max(12px,1vw);letter-spacing:0;font-weight:700;float:right}
+.vy .glyph{display:inline-block;vertical-align:middle;width:1.5em;height:1.5em;flex:none}
+.vy hr{opacity:.19;margin:1em 0}
+.vy button,.vy a,.vy summary{cursor:pointer;transition:filter .24s,translate .24s}
+.vy button:hover,.vy a:hover,.vy summary:hover{filter:brightness(1.1);translate:0 -2px}
+.vy input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),.vy select,.vy textarea{background:#fff;color:#08152d;border:1px solid #bfd4e4;border-radius:.6em;width:100%;padding:.68em;display:block;margin:.35em 0;font-weight:700;min-width:0}
+.vy label{display:block;font-weight:700}
+.vwrap{width:min(93%,1500px);margin:auto}
+.vrow,.vtabs,.vbar,.vlogo,.vbar summary,.vy .vbtn,.vtabs>*{display:flex;align-items:center;gap:var(--gap)}
+.vbar,.vtabs,.vrow{justify-content:space-between}
+.vbar{position:absolute;z-index:30;top:1vw;left:6%;width:88%;padding:.45em 1.55em;border:1px solid #fff5;color:white;background:linear-gradient(175deg,#ddfaff36,#022e5466);backdrop-filter:blur(18px);border-radius:4em;box-shadow:0 8px 25px #00274d47,inset 0 0 14px #90e7ff3d;font-weight:700}
+.vlogo{font-size:1.75em;font-weight:800;letter-spacing:-.04em;gap:.35em;margin-right:4vw}
+.vlogo .glyph{background:linear-gradient(135deg,#00dee0,#006375);fill:white;padding:.3em;border-radius:50%}
+.vbar a,.vbar summary{display:flex;gap:.5em;align-items:center;white-space:nowrap}
+.vbar img{border:1px solid white;width:2.45em;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.vbar summary{list-style:none;padding:.55em 1em;border-radius:2em}
+.vbar details:first-of-type summary,.vbar summary:hover{background:#5dd8f740;box-shadow:inset 0 0 10px #fffa}
+.vbar details{position:relative}
+.vbar details>div{position:absolute;background:white;color:#063053;top:110%;left:0;box-shadow:0 9px 22px #002a5255;border-radius:1em;padding:.6em;max-height:78vh;overflow:auto}
+.vbar details a{padding:.55em 1.3em}.vbar details a:hover{background:#dafaff}
+.vpano,.vbanner,.vfoot{color:white;background:linear-gradient(90deg,#002749ed,#00274674 30%,transparent 60%),var(--bg) center/cover,#01345a}
+.vpano{padding:7.6vw 0 6.2vw;min-height:25vw;display:flex;text-shadow:0 2px 10px #001f47;box-shadow:0 10px 35px #0b577c30}
+.vpano .vwrap{padding:0 1.8%}
+.vcopy{max-width:46%;position:relative;z-index:1}
+.vcopy p,.vbanner p{font-size:1.29em;max-width:25em;line-height:1.24}
+.vcopy small,.vbanner small{font-size:.94em;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+.vcopy .vrow{justify-content:flex-start;flex-wrap:wrap}
+.vpano+main{position:relative;margin-top:-3.2vw}
+.vy .vbtn,.vy .button,.vy .vactive,.vy .vtabs .vactive{display:inline-flex;align-items:center;justify-content:center;gap:.6em;color:white;background:linear-gradient(170deg,#00c7cf,#008797 50%,#005268);padding:.78em 1.6em;border-radius:3em;font-weight:800;box-shadow:0 3px 9px #00374d24;border:1px solid #ffffff67;text-shadow:none;line-height:1.25;text-align:center}
+.vy .orange{background:linear-gradient(#ff9e27,#ff6300,#e54d00)}
+.vy .ghost{border:1px solid;background:#00213e66}
+.vy .pale,.vy .vtabs>*:hover{background:linear-gradient(145deg,#e2fbff,#9decef);color:#003848}
+.vgrid,.vsplit,.vstack{display:grid;gap:var(--gap)}
+.vgrid{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.vsplit{grid-template-columns:var(--cols,2fr 1fr);align-items:start}
+.vstack{align-content:start}
+.vbox,.vtabs,.vy .fare,.vy .filters{padding:var(--pad);background:linear-gradient(150deg,#fff,#f1f8ff);color:#070d31;border:1px solid #c9e5f7;box-shadow:0 5px 15px #0a66a01c;border-radius:1.2em;text-shadow:none}
+.vbox .glyph,.trust .glyph{color:var(--blue)}
+.vtabs{padding:.65em 1em;gap:.45em;margin-bottom:1.6em;overflow:auto}
+.vtabs>*{flex:1 0 auto;font-weight:700;justify-content:center;gap:.6em;padding:.68em;border-radius:.75em}
+.vtabs.trust{background:none;border:none;box-shadow:none;margin:1.2em 0}
+.vtabs.trust .glyph{font-size:1.5em}
+.vphoto,.vbanner{position:relative;isolation:isolate;overflow:hidden;border-radius:1.08em}
+.vphoto{aspect-ratio:1.52;display:flex;align-items:end;color:white;background:#013457}
+.vphoto img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:scale .6s}
+.vphoto:hover img{scale:1.08}
+.vphoto span{background:linear-gradient(transparent,#00192ee8);padding:2.7em 2.7em 1em 1em;width:100%;font-size:.89em}
+.vphoto b{display:block;font-size:1.36em}
+.vphoto:after{content:'→';position:absolute;right:.7em;bottom:1em;background:white;color:#03556a;border-radius:50%;padding:.23em .44em}
+.vbanner{padding:2.2vw 3vw;margin:1.7em 0;min-height:16vw;display:flex;flex-direction:column;justify-content:center;align-items:start}
+.vbanner h2{font-size:2.25em;margin:.25em 0}
+.vpic{width:100%;height:var(--height,10vw);object-fit:cover;border-radius:.88em}
+.vfoot{--bg:url('/images/travel/ladakh.jpg');background-image:linear-gradient(#003565a8,#002347fa),var(--bg);background-size:cover;background-position:center;padding:2em 0;font-size:.93em}
+.vfoot a:not(.vlogo){display:block;margin:.2em 0}
+.vflash{position:fixed;top:10%;left:50%;transform:translateX(-50%);background:#003045;color:white;border-radius:1em;padding:1em;z-index:60}
+.vy [data-heart]{font-size:1.6em;color:#ec4266}
+.vy .vq{padding:1em 1.5em 1.55em;border-radius:1.65em;box-shadow:0 7px 24px #15568f33}
+.vq .vtabs{padding:0 0 .6em;margin:0 0 1em;border:0;box-shadow:none;border-bottom:1px solid #cfe1ef;background:none;border-radius:0}
+.vq label{display:flex;align-items:center;gap:.65em;border:1px solid #c9d9e7;background:white;padding:.52em .78em;border-radius:.65em;flex:1}
+.vq label span{flex:1;min-width:0;font-size:.85em}
+.vy .vq :is(input:not([type=hidden]),select){padding:0;margin:0;border:0;font-size:1.17em;text-overflow:ellipsis}
+.vq .vrow{gap:.5em;align-items:stretch}
+.vq .vbtn{border-radius:.6em;padding:.7em 1em}
+.vq [data-reverse]{border-radius:50%;align-self:center;box-shadow:0 2px 10px #02385144;background:white;color:teal;padding:.4em .64em;margin:0 -1.45em;z-index:1}
+.vcoupon{display:flex;align-items:center;border-radius:1em;background:linear-gradient(145deg,#fff,#ffece7);overflow:hidden;border:1px solid #f3dcd9}
+.vcoupon img{width:44%;object-fit:cover;align-self:stretch;max-height:12vw}
+.vcoupon div{padding:.7em;flex:1}.vcoupon b{display:block;font-size:1.18em}.vcoupon .vbtn{padding:.5em 1.5em;margin-top:.4em}
+@media(max-width:1050px){.vbar{width:96%;left:2%;gap:4px}.vlogo{margin-right:0}.vbar{font-size:12px}.vbar .glyph{width:1.25em}.vq label .glyph{display:none}}
+@media(max-width:760px){
+.vbar{font-size:12px;top:10px;padding:.65em 1em}.vbar>a:not(:first-child,:last-child){display:none}.vbar summary{padding:.5em}.vbar details>div{left:auto;right:-2em}.vlogo{font-size:1.45em}
+.vpano{padding:95px 0 60px;background-position:60% center;background-image:linear-gradient(90deg,#002443ed,#03244059),var(--bg)}
+.vpano+main{margin-top:-28px}.vpano>.vrow,.vrow{flex-wrap:wrap}.vcopy{max-width:100%}.vcopy p{font-size:1.12em}
+.vsplit{grid-template-columns:1fr}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid>.vbox:only-child,.vgrid>:last-child:nth-child(odd){grid-column:1/-1}
+.vq label,.vq .vbtn{flex:1 1 42%}.vq [data-reverse]{margin:0 -1.55em}
+.vphoto{aspect-ratio:1.15}.vphoto span{font-size:11px}.vpic{height:140px}.vbanner{padding:2em 1em}.vcoupon{grid-column:1/-1}.vcoupon img{max-height:105px}
+.vy h2 a{float:none;display:block;margin-top:.6em}
+}
+.vy .vresults .fare{padding:.7em;gap:1em;margin-bottom:.8em}.vy .fare img{border-radius:.8em;height:9em;object-position:75% center}.vy .fare h3{margin:.2em 0}.vy .fare [data-heart]{float:right}.vy .fare .button{margin:.3em 0;padding:.65em 1.3em}.vy .fare.airline .button{background:linear-gradient(orange,orangered)}
+.vy .filters label{margin:.8em 0;font-weight:500}.vy .filters h4{font-weight:800;margin:1em 0}.vy .filters{font-size:.97em}.vy .schedule{margin:.35em 0}.vy .stay-map{height:42vw;min-height:410px}.vy .vresults aside:last-child{position:sticky;top:8px}.vy .vresults .vtabs{justify-content:flex-start}.vy #week a{padding:.45em;display:block;text-align:center}
+.vy .vresults .fare img[src*="hero"]{width:24%}
+@media(max-width:950px){.vy .vresults{grid-template-columns:1fr}.vy .vresults .filters{max-height:190px;overflow:auto}.vy .vresults aside:last-child{grid-row:2;position:relative}.vy .vresults .fare{flex-wrap:wrap}.vy .vresults .fare img{width:100%}}
+.vy .vpano .vbox{width:27%}.vscene{position:relative;flex:1;height:30vw}.vscene>div:first-child{position:absolute;inset:-4% -8%;cursor:grab}
+.vscene canvas{width:100%;height:100%}.vpin{position:absolute;top:var(--y);left:var(--x);padding:.4em .8em;background:#002945e6;border:1px solid #8affff;border-radius:2em;box-shadow:0 0 12px #00deec;font-weight:800}.vpin:before{content:'● ';color:#00fff2}
+.vsteps{border-left:2px solid #00b0b7;margin-left:1em;padding-left:1.25em}.vsteps details{position:relative;margin:.6em 0}.vsteps summary{justify-content:start}.vsteps details:before{content:'';position:absolute;top:40%;left:-1.7em;border:.23em solid teal;background:white;border-radius:50%;width:.85em;height:.85em}.vsteps img{width:27%;height:4.3em;object-fit:cover;border-radius:.65em}.vsteps b{color:teal}
+.vguide .vphoto{aspect-ratio:.93}.vguide .vphoto b{font-size:1.45em}
+.vy .vtiles{text-align:center;font-weight:700}.vtiles .glyph{font-size:1.65em;display:block;margin:0 auto .4em}
+.vy .vstack a:hover{color:#0097ab}.vy .vstack .vbtn:hover{color:white}
+@media(max-width:760px){.vy .vpano .vbox{width:100%}.vscene{flex-basis:100%;height:72vw}.vscene>div:first-child{inset:0}.vpin{font-size:11px}}
+@media(min-width:761px){.vcountry .vcopy{width:31%}.vcountry h1{font-size:3.1vw}.vcountry .vbtn{padding:.7em 1em}.vcountry{padding:6vw 0 4.4vw}.vcountry .vstack{gap:.35em}.vcountry .vbox label{font-size:.89em}.vcountry .vrow{gap:.7em}}
+.vy .vbar>a:last-child img{object-position:50% 26%}
+.vy .vbar{max-height:64px}
+.vy .vgrid .vbox a.vbtn{font-size:.95em}
+.vy .voption{cursor:pointer}.vy .voption:has(:checked){background:linear-gradient(125deg,#efffff,#b2f6f6);border-color:teal}
+.vrows{max-height:26vw;min-height:260px;overflow:auto;padding:1em;border:2px solid #ccd7e4;border-radius:3em 3em 1em 1em;background:#f7fbff;box-shadow:inset 0 0 18px #8797b787}
+.vrows>div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.22em;align-items:center;margin:.4em 0}
+.vrows label,.vbeds label{position:relative;cursor:pointer}.vrows label:nth-child(4),.vrows label:nth-child(7){margin-right:.22em}
+.vrows input,.vbeds input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.vrows span,.vbeds span{display:block;border:1px solid #78b2e7;background:linear-gradient(145deg,white,#bfdefb);border-radius:.4em;text-align:center;padding:.38em 0;font-size:.9em}
+.vbeds{gap:.4em}.vbeds span{background:#d6fbd5;border-color:#b7eec7;padding:.8em 0}
+.vy :is(.vrows,.vbeds) input:checked+span,.vy .vberth .chosen{background:#008791;color:white;box-shadow:0 0 9px cyan}
+.vy :is(.vrows,.vbeds) input:disabled+span{background:#dedede;color:#888}
+.vy :is(.vrows,.vbeds) input:focus-visible+span{outline:2px solid orange}
+.vberth,.vroom,.vcraft{position:relative;overflow:hidden;border-radius:1em}
+.vberth button,.vroom>div{position:absolute;color:white;background:#052438a8;padding:.45em 1em;border:1px solid;border-radius:2em}
+.vroom,.vcraft{height:28vw;min-height:235px;cursor:grab;touch-action:none;background:#003457}
+.vcraft{background:linear-gradient(#9bcded77,#00225388),url(/images/travel/clouds.jpg) center/cover}
+.vroom img{width:100%;height:100%;object-fit:cover;transform-origin:center}
+.vroom>div{left:50%;transform:translateX(-50%);bottom:1em;white-space:nowrap}
+.vroom button{padding:.3em .7em;font-size:1.2em}.vroom:fullscreen{height:100vh}
+.vy #choice .vtabs{margin-top:1em}
+.vy .vauth{padding-bottom:7vw;min-height:85vh}.vy .vauth .vbox{width:48%;padding:4vw;border-radius:2em}.vauth h2{font-size:2.1em}
+.vy .vauth .button{background:linear-gradient(170deg,#00bac8,#006176)}
+.vy #checkout aside{position:sticky;top:1em}
+.vy .vsteps img{height:3.5em}.vy .vsteps{font-size:.94em}
+.vy .vbox>h2{line-height:1.22}.vy .vbox>h2:first-child{margin-top:0}.vy .vbox>h3{line-height:1.25}
+@media(max-width:760px){.vy .vauth .vbox{width:100%}.vy .vauth{padding-bottom:60px}.vy .vauth .vcopy p:not(:first-of-type){display:none}.vy .vgrid .vbox{overflow-wrap:anywhere}}
+.vhome{position:relative;min-height:32vw}.vhome .vcopy p{max-width:21em}.vhotspots{position:absolute;inset:0;pointer-events:none}.vhotspots a{pointer-events:auto;position:absolute;border:2px solid white;background:#00cdd8;box-shadow:0 0 15px #0ff;width:1.15em;height:1.15em;border-radius:65% 65% 0 65%;transform:rotate(45deg)}
+.vhotspots a:before{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid #00ffff;animation:ring 2.4s infinite}
+@keyframes ring{to{opacity:0;transform:scale(2)}}
+.vland{margin:2em 0;display:flex;justify-content:space-between;align-items:center;border-radius:1.65em;padding:1.4em 2.2em;position:relative;background:linear-gradient(90deg,#e7f5ff 5%,#e2f4fff0 23%,transparent 47%,transparent 76%,#dceeff 100%),var(--land) center/cover;overflow:hidden}
+.vland>div:first-child{width:34%}.vland small{letter-spacing:.18em;color:#00677b;font-weight:800}.vy .vland h2{font-size:2em;margin:.34em 0}.vland .vstack{gap:.5em;width:18%;min-width:168px}
+.vland .vrow{background:#f5fbffb8;border:1px solid white;text-align:left;border-radius:1em;padding:.3em .8em .3em .3em;box-shadow:0 2px 10px #07508744;gap:.6em;font-size:.92em;backdrop-filter:blur(10px)}.vland .vrow[aria-pressed=true]{outline:2px solid white;background:#c1edf9}.vland .vrow span{flex:1}.vland img{width:27%;aspect-ratio:1.22;object-fit:cover;border-radius:.8em}.vchecks{line-height:1.7;margin-bottom:.9em}
+.vlandnav{position:absolute;bottom:.8em;left:56%;transform:translateX(-50%);border:1px solid #fff9;background:#002c48b0;color:white;border-radius:2em;display:flex;align-items:center;gap:.8em;backdrop-filter:blur(8px)}.vlandnav button{font-size:1.5em;padding:0 .8em}
+.vy .vpic,.vy .vphoto img{filter:saturate(1.23)}.vy .vphoto img[src*="fuji.jpg"]{object-position:50% 73%}
+.vy .vfoot form{border-radius:1em;background:#ffffff27;border:1px solid #ffffff5c;padding:.75em}
+.vy .vfoot form label{display:flex;gap:0}.vy .vfoot form label button{border-radius:50%;background:teal;flex:none;width:2em;height:2em;margin-left:-2.35em}
+.vy .vfoot form input[name=email]{padding-right:2.4em;border-radius:2em}
+.vy .vbox .vsteps summary{flex-wrap:nowrap}
+.vy .vsteps details[open]{background:#e6f8ff;border-radius:1em;padding:.5em}
+@media(max-width:760px){.vland{display:block;background-position:50% top;background-size:auto 165px;background-repeat:no-repeat;background-color:#def1fb;padding:170px 1em 1em}.vland>div:first-child,.vland .vstack{width:100%}.vland .vstack{margin-top:1em;grid-template-columns:1fr 1fr}.vlandnav{bottom:auto;top:124px;left:50%;white-space:nowrap}.vchecks,.vhotspots{display:none}}
+@media(prefers-reduced-motion:reduce){.vhotspots a:before{animation:none}.vy *{transition:none!important}}
+.vy .map-inner{width:100%;aspect-ratio:1/1.48}.vy .map-inner .art{filter:none;position:absolute}.vy .map-inner button{font-size:.95em;white-space:nowrap;line-height:1;padding:.62em}
+.vy .map-inner button:before{content:'◉ ';color:teal}.vy .map-inner button:focus{background:#00697e}.vy [data-mapcard]{top:65%;box-shadow:0 8px 18px #0a3e6955}
+.vy .stay-map.large{height:90vh}.vy .stay-map.large .map-inner{aspect-ratio:1.6}
+.vy .vresults .filters{accent-color:#00808b}.vy .vresults .filters [data-reset],.vy .fare [data-details]{color:teal}
+.vy .fare .airlogo{color:#cd2424}.vy .fare .schedule{max-width:33em}
+.vy .vresults .fare{align-items:center}
+@media(min-width:961px){.vy .vresults .fare:not(.airline) img{height:8.2vw}.vy .vresults .fare.airline>div:first-of-type{display:grid;grid-template-columns:1fr 2.7fr;align-items:center}.vy .vresults .fare.airline .schedule{grid-column:2;grid-row:1/3}.vy .fare.airline .perks{grid-column:2}.vy .fare.airline .button{display:flex}}
+.vy .map-inner{touch-action:none;cursor:grab}
+.vy .vguide .vbox .vbox{word-break:normal;overflow-wrap:anywhere}
+.vy .vbar+section{animation:arrive .38s ease-out}
+@keyframes arrive{from{opacity:.5}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.vy .vbar+section{animation:none}}
+.vscene .guide{position:absolute;height:0;border-bottom:1px dashed white;pointer-events:none;transform-origin:0 50%}
+.vscene .guide:before{content:'';position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#09edeb;border:2px solid white;box-shadow:0 0 10px 3px cyan}
+.vscene .vpin.pointed{background:#008293;box-shadow:0 0 15px cyan}.vzoom{position:absolute;right:0;bottom:9%;display:grid;overflow:hidden;border-radius:1em;box-shadow:0 2px 8px #02436580;background:white;color:#00354e;font-size:1.25em;font-weight:700}
+.vzoom button{padding:.15em .5em}.vzoom button:hover{background:#c6f3ff}
+.vpin{white-space:nowrap}
+.vcraft{isolation:isolate;background-size:auto 115%;background-color:#5689ae}
+.vcraft canvas{width:100%;height:100%;display:block}
+.vcraft.expanded{position:fixed;inset:0;width:100%;height:100%;z-index:100}
+.vcraft:fullscreen{border-radius:0}
+.flight-tools,.vcraft output{position:absolute;display:flex;gap:4px;top:10px;right:10px;background:#02263ccd;color:white;backdrop-filter:blur(10px);border-radius:2rem;padding:4px;align-items:center}
+.vcraft output{right:auto;left:10px;padding:9px 12px;font-size:12px;pointer-events:none}
+.flight-tools.modes{top:auto;bottom:12px;left:50%;right:auto;transform:translateX(-50%)}
+.vy .flight-tools button{display:flex;align-items:center;justify-content:center;color:white;border-radius:2rem;min-height:32px;min-width:32px}
+.vy .modes button{padding:.45em 1em}
+.flight-tools button:hover,.flight-tools button[aria-pressed=true]{background:#008a98}
+.flight-tools svg{width:18px;height:18px}
+@media(max-width:980px){.vcraft output{top:54px}.vcraft{min-height:305px}}
+@media(min-width:761px){#choice[data-booking-view=seats]>.vsplit{grid-template-columns:minmax(0,1.65fr) minmax(0,1.05fr) minmax(0,.91fr)}}
+.vy .vbar{width:min(92%,1480px);left:50%;transform:translateX(-50%);z-index:90;gap:.45em;top:clamp(6px,.75vw,12px)}
+.vbar details:first-of-type summary{box-shadow:none;background:none}
+.vbar :is(details[open],details[aria-current]) summary,.vbar>a[aria-current]:not(:last-child),.vbar:not(:has([aria-current])) details:first-of-type summary{background:#0ca1bd8c;box-shadow:inset 0 0 10px #b3faff7a;border-radius:3em}
+.vbar>a:not(.vlogo,[aria-label]){padding:.55em .7em}
+.vbar summary .glyph:last-child:not(:first-child){width:1em}
+.vbar details>div{min-width:13em}
+.vbar a:focus-visible,.vbar summary:focus-visible{outline:2px solid cyan;border-radius:1em}
+.vfoot hr+a,.vfoot .vwrap>a{display:inline}
+.vcraft{background:linear-gradient(#6099d34d,#eeeaff1c),url(/images/travel/clouds.jpg) center/auto 125%,linear-gradient(#467fb7,#b7d5ee)}
+@media(max-width:1050px){.vy .vbar{width:97%;font-size:12px;padding:.45em .8em}.vbar>a:not(.vlogo,[aria-label]),.vbar summary{padding:.5em .32em}}
+@media(max-width:760px){.vy .vbar details>div{position:fixed;left:1%;right:1%;top:110%;max-height:75dvh;display:grid;grid-template-columns:1fr 1fr;font-size:13px}.vbar details a{padding:.8em}.vbar .vlogo{font-size:1.42em}.vbar summary .glyph:last-child:not(:first-child){display:none}}
+@media(max-width:365px){.vbar summary .glyph{display:none}}
+.day-preview{list-style:none;margin:0;padding:0 1em}
+.day-preview li{padding:0 0 1.3em 1.4em;border-left:2px solid #99d8e4;position:relative}
+.day-preview li:last-child{border-color:transparent}
+.day-preview li:before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;background:white;border:3px solid var(--blue);border-radius:50%}
+.day-preview b{display:block;color:var(--blue)}
+.vy [data-days] .editable{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:1em;align-items:center;padding:1em 0}
+.vy [data-days] button{color:#006f80}
+.vy [data-days] button:disabled{opacity:.4}
+.vy .vbox textarea{width:100%;border:1px solid #aec9de;border-radius:.7em;padding:.7em;font:inherit}
+.vy .vbox summary{cursor:pointer;font-weight:800}
+@media print{.vbar,.vfoot,.vtabs,.vy button{display:none!important}.vpano{background:none;color:black}.vsplit{display:block}}
+.vcraft.compact-jet{height:clamp(260px,24vw,430px);margin-block:1em}
+aside .compact-jet output{top:54px}
+.vcraft:is(:fullscreen,.expanded){height:100%;margin:0;background-size:cover}
+.vcraft{background:linear-gradient(#4177ad55,#ffc29038),url(/images/travel/clouds.jpg) var(--drift,50%) center/cover,linear-gradient(#437eae,#97bee2);background-blend-mode:soft-light,screen,normal}
+.jet-stage{width:54%;text-align:center}
+.jet-stage .hero-jet:not(:fullscreen,:is(.expanded)){background:none;margin:0}
+.hero-jet:not(:fullscreen) output,.jet-stage small{display:none}
+.jet-stage .flight-tools{background:#01294e9c}
+@media(max-width:760px){.jet-stage{width:100%}.jet-stage .hero-jet{min-height:235px}}
+.vy [data-heart][aria-pressed=true],.journey [data-heart][aria-pressed=true]{color:#ed2455}
+[data-heart][aria-pressed=true] svg{fill:currentColor}
+[data-heart] svg{vertical-align:middle;width:1.3em;height:1.3em}
+.vbar details a .glyph{color:#007d90;flex-shrink:0}
+@media(max-width:420px){.vy .vbar details a{padding:.9em .45em;font-size:12px;white-space:normal}}
+.vcraft .jet-tip{position:absolute;z-index:4;pointer-events:none;display:grid;background:#fffffff5;color:#172636;border-radius:11px;font-size:12px;font-weight:700;padding:9px 14px;box-shadow:0 8px 24px #07233b44;text-align:left}
+.jet-tip strong{font-size:16px}
+.jet-tip span{color:#00755c}
+.jet-classes{position:absolute;display:flex;top:53px;left:50%;transform:translateX(-50%);background:#00182fb8;border-radius:50px;padding:3px;color:white;font-weight:700;font-size:11px}
+.jet-classes button{padding:.44em .95em;border-radius:40px}
+.jet-classes button:hover,.jet-classes button[aria-pressed=true]{background:#fb7311}
+.vcraft .modes button{padding:.5em .78em;font-size:clamp(11px,1vw,15px)}
+.vcraft:fullscreen .jet-classes{font-size:15px;top:12px}
+.vcraft:fullscreen output{top:12px}
+.vcraft{container-type:inline-size}
+@container(max-width:335px){.vcraft output{display:none}.jet-classes{top:48px}.flight-tools.modes button{padding:.42em .54em}}
+/* Shared spacing and type at the artwork's desktop breakpoints */
+.vy .vfoot .vgrid{align-items:start}
+.vfoot .vlogo{margin:0 0 .25em}
+.vfoot .glyph{vertical-align:middle}
+.trust span small{display:block;font-weight:500;margin-top:.15em}
+.vy .vbar summary,.vy .vbar a{letter-spacing:-.015em}
+.vy .vtiles:nth-child(3n+1) .glyph{color:#ff6418}
+.vy .vtiles:nth-child(3n+2) .glyph{color:#009db9}
+.vy .vtiles:nth-child(3n) .glyph{color:#e94277}
+.vy .vbox .vbtn:not(.pale) .glyph{color:inherit}
+.vy .seat-guide{color:#075371;font-weight:800;text-align:center;letter-spacing:.12em}
+.vy .itinerary-line b{display:flex;align-items:center}
+.vy .vbox>h2:first-child{margin-bottom:.55em}
+.vy .vstack>h2{margin:.34em 0}
+.vy .vstack hr{margin:.32em 0}
+.vy .vstack>p{margin:.1em 0}
+.vy .vstack>h3{margin:0}
+.vy .vrow>h2{margin:.3em 0}
+.vy .vphoto span{background:linear-gradient(transparent,#001321d9 75%);line-height:1.28}
+.vy .vphoto b{margin-bottom:.22em}
+.vy .vphoto:after{background:#f4ffffed;color:#00455c;box-shadow:0 2px 7px #001d3940}
+.vy .final-promos :is(h2,p){width:48%;margin:.22em 0}
+.vy .final-promos p{font-size:1em}
+.vy .final-promos .vbtn{background:white;margin-top:.5em;padding:.5em 1.3em}
+.vy .vresults .fare .airlogo{display:inline-flex;border-radius:50%;color:white;background:#bc2237;padding:.38em}
+.vy .vresults .fare:nth-of-type(2n) .airlogo{background:#154894}
+.vy .schedule .glyph{width:1em}
+.vy .vresults .fare [data-heart]{padding:.25em}
+.vy .vresults .fare [data-details]{font-size:.9em}
+@media(min-width:761px){
+ .vy{--gap:clamp(9px,1vw,17px);--pad:clamp(11px,1.24vw,21px);font-size:clamp(12px,1.1vw,17px)}
+ .vy .vbar{padding:.36em 1.45em;width:min(93%,1480px)}
+ .vy .vbar .vlogo{font-size:1.74em}
+ .vy .vbar summary{padding:.45em .8em}
+ .vy :is(h1,h2,h3){letter-spacing:-.035em}
+ .vy h1{line-height:1.02}
+ .vy h2{margin:1em 0 .59em;font-size:clamp(19px,2.05vw,34px)}
+ .vy .vfoot{padding:1.2vw 0;font-size:clamp(11px,1.01vw,16px)}
+ .vy .vfoot .vgrid{grid-template-columns:1.65fr .94fr .74fr .9fr .8fr 1.7fr}
+ .vy .vfoot a:not(.vlogo){margin:0}
+ .vy .vfoot .vwrap>a{display:inline-block}
+ .vy .vfoot hr{margin:.62em 0}
+ .vy .vfoot form :is(label,input){margin:.15em 0}
+ .vy .trust:last-child{margin:.48em 0;padding:.65em 0}
+ .vy .trust:last-child>a{flex:1;justify-content:center;border-radius:0;padding:.35em 0}
+ .vy .trust:last-child>a+a{border-left:1px solid #aacada}
+ .vy .vpano{padding:7.3vw 0 6vw;min-height:23vw}
+ .vy .vcopy p{max-width:22em;font-size:1.22em}
+ .vy .vhome{padding:9vw 0 6.5vw}
+ .vy .vhome h1{font-size:3.78vw}
+ .vy .vhome .vcopy{max-width:40%}
+ .vy .vhome .vcopy p{max-width:21em}
+ .vy .vq .vrow label .glyph{display:block}
+ .vy .vq .vrow label{padding:.85em .65em}
+ .vy .vphoto{aspect-ratio:1.56}
+ .vy .vguide .vphoto{aspect-ratio:.96}
+ .vy .vland{min-height:20vw;padding-block:1.15em;margin-block:1.6em}
+ .vy .vland h2{margin:.18em 0}
+ .vy .vland p{margin:.5em 0}
+ .vy .final-promos .vbanner{padding-block:1.3em;min-height:14vw;margin-bottom:.2em}
+ .vy .final-promos h2{font-size:1.35em}
+ .vy .vcountry{padding:6.3vw 0 4.5vw}
+ .vy .vcountry .vbox,.vy #cityplan .vbox{gap:.42em}
+ .vy :is(.vcountry,#cityplan) .vbox :is(input,select){padding:.47em;margin:.2em 0}
+ .vy :is(.vcountry,#cityplan) .vbox .vrow{gap:.65em;font-size:.92em}
+ .vy .vscene{height:29vw}
+ .vy #overview #days{padding:1em}
+ .vy #overview .vsteps{font-size:.94em}
+ .vy #overview .vsteps img{height:4em;width:29%;flex-shrink:0}
+ .vy #overview .vsteps details{margin:.62em 0;line-height:1.15}
+ .vy #info{grid-template-columns:1.35fr 1fr .95fr}
+ .vy #info .vbox{gap:.62em}
+ .vy #info .vbox .vbox{padding:1em .45em}
+ .vy #cost article .vpic{height:8vw}
+ .vy [data-product]{padding:.65em;overflow:hidden}
+ .vy [data-product] .vpic{margin:-.65em -.65em .6em;width:calc(100% + 1.3em);max-width:none;border-radius:.9em .9em 0 0}
+ .vy [data-product] h3{font-size:1.16em;margin:.2em 0}
+ .vy [data-product] p{margin:.3em 0}
+ .vy [data-product] .vbtn{padding:.45em 1em}
+ .vy #cityplan .vstack>div{padding-bottom:.3em;border-bottom:1px solid #c7dfec}
+ .vy #cityplan .vbanner{min-height:20vw;align-items:start;justify-content:end}
+ .vy #cityplan+div .vphoto{aspect-ratio:1.39}
+ .vy :is(#districts,#trips) .vphoto{aspect-ratio:1.95}
+ .vy #stays .vphoto{aspect-ratio:2.15}
+ .vy [data-profile]{gap:1em}
+ .vy [data-profile] :is(.vbox,h2){margin-block:0}
+ .vy [data-profile] h2{margin-bottom:.5em;font-size:1.44em}
+ .vy [data-profile] :is(input,select){padding:.52em}
+ .vy [data-profile] #part5{gap:.4em}
+ .vy #trip>.vrow>img{max-height:10vw;object-fit:cover;border-radius:1em}
+ .vy #trip .vbox{gap:.52em}
+ .vy #trip h2{margin:.2em 0}
+ .vy .vsteps details{margin-block:.55em}
+ .vy :is([data-feature],#quote,#names,#review) .vbox{padding:1em}
+ .vy #quote{grid-template-columns:1.6fr 1fr 1fr;align-items:center;margin-block:1em}
+ .vy #quote h2{grid-column:1/-1}
+ .vy #quote textarea{height:3em}
+ .vy #names,.vy #review{gap:.8em}
+ .vy #names .vpic{height:6.8vw}
+ .vy #checkout aside{gap:.78em}
+ .vy #checkout aside .compact-jet{height:19vw;min-height:220px}
+ .vy #choice .vbox.vstack{gap:.65em}
+ .vy #choice .fare-options .voption hr{margin:.68em 0}
+ .vy #choice .vbox .vrow h2{margin:.25em 0}
+ .vy #choice .voption .vpic{height:8.2vw}
+ .vy #choice .vrows{max-height:24vw}
+ .vy #choice .vstack>small{margin-bottom:.2em}
+ .vy #choice[data-booking-view=seats] aside .vpic{height:8vw}
+ .vy #choice[data-booking-view=tour] :is(.vtabs,#amenities){display:none}
+ .vy #choice[data-booking-view=tour] .room-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .vy #choice[data-booking-view=tour] .room-options .vrow{display:grid;gap:.32em}
+ .vy #choice[data-booking-view=tour] .room-options .vpic{width:100%!important;height:5.4vw}
+ .vy #choice[data-booking-view=tour] .room-options .voption{padding:.65em}
+ .vy #choice[data-booking-view=tour] .vroom{height:24vw}
+ .vy #choice[data-booking-view=tour] .vstack{gap:.5em}
+ .vy #choice[data-booking-view=tour] .vsplit{grid-template-columns:3fr 1fr}
+ .vy .vpano:has(+ main #choice[data-booking-view=tour]){padding:5.5vw 0 4vw;min-height:16vw}
+ .vy .vpano:has(+ main #choice[data-booking-view=tour]) h1{font-size:2.55vw}
+ .vy .vpano:has(+ main #choice[data-booking-view=tour]) .vcopy{max-width:55%}
+ .vy .vpano:has(+ main #choice[data-booking-view=tour]) .vcopy p{max-width:40em;font-size:1em}
+}
+@media(min-width:961px){
+ .vy .vpano:has(+main [data-bali]){padding:4.2vw 0 4.6vw;min-height:16vw}
+ .vy .vpano:has(+main [data-bali]) h1{font-size:2.65vw}
+ .vy .vpano:has(+main [data-bali]) .vcopy p{font-size:1em;margin-block:.35em}
+ .vy .vpano:has(+main [data-bali]) .vcopy small{font-size:.78em}
+ .vy main:has([data-bali]) .vq{padding:.65em 1.2em}
+ .vy main:has([data-bali]) .vq label{padding:.15em .5em;border:0;border-right:1px solid #bcd3de}
+ .vy main:has([data-bali]) .vq .vbtn{background:linear-gradient(#ff9323,#f34b00);border-radius:4em}
+ .vy main:has([data-bali]) .vtabs:has([data-list]){margin:.65em 0;padding:.24em}
+ .vy main:has([data-bali]) .vtabs:has([data-list]) button{padding:.28em 2em}
+ .vy .vresults[data-results=hotel]{margin-top:.65em!important;font-size:clamp(12px,.93vw,16px)}
+ .vy .vresults[data-results=hotel] .fare{padding:.32em;margin-bottom:.55em;gap:.8em}
+ .vy .vresults[data-results=hotel] .fare img{height:7.55vw;width:36%;flex:none}
+ .vy .vresults[data-results=hotel] .fare>div:last-child{padding:.32em;min-width:9.5em}
+ .vy .vresults[data-results=hotel] .fare p{margin:.25em 0;line-height:1.2}
+ .vy .vresults[data-results=hotel] .filters label{margin:.38em 0}
+ .vy .vresults[data-results=hotel] .filters h4{margin:.65em 0}
+ .vy .vresults[data-results=hotel] .filters{padding:1em}
+ .vy .vresults[data-results=hotel] [data-bali]{padding:.5em}
+ .vy .vresults[data-results=hotel] .stay-map{height:38vw}
+ .vy .vresults[data-results=hotel] .fare .button{padding:.5em 1em}
+}
+@media(max-width:760px){
+ .vy .vfoot .vgrid{grid-template-columns:1fr 1fr}
+ .vy .vfoot .vgrid>:is(:first-child,form){grid-column:1/-1}
+ .vy .trust span small{display:none}
+ .vy #cityplan .vbanner{height:190px!important}
+ .vy .vbar details>div{max-height:74vh}
+}
+.vy #choice aside .itinerary-line{display:grid;grid-template-columns:1fr 1fr;gap:.4em;background:none;border:0;padding:0;box-shadow:none;font-size:.91em}
+.vy #choice aside .itinerary-line :is(b,a,label:last-of-type){grid-column:1/-1}
+.vy #choice aside .itinerary-line input{padding:.4em .15em}
+.result-pages{display:flex;align-items:center;justify-content:center;gap:.5em;flex-wrap:wrap}
+.result-pages a{padding:.48em .9em;border-radius:1em;background:white;border:1px solid #bddeec;font-weight:700}
+.result-pages a[aria-current]{color:white;background:var(--blue)}
+@media(max-width:1160px){.vy #choice aside .itinerary-line label{grid-column:1/-1}}
+@media(min-width:961px){
+ .vy #choice[data-booking-view=tour] aside{font-size:.85em;gap:.4em}
+ .vy #choice[data-booking-view=tour] aside>hr,.vy #choice[data-booking-view=tour] aside [data-seat]:empty{display:none}
+ .vy #choice[data-type=hotel] aside [data-amount]{margin:.15em 0}
+ .vy #choice[data-type=hotel] aside .itinerary-line{gap:.18em}
+ .vy #choice[data-type=hotel] aside .itinerary-line select{padding:.4em}
+ .vy #choice[data-booking-view=tour] .room-options .vrow{display:flex;flex-wrap:wrap;font-size:.9em}
+ .vy #choice[data-booking-view=tour] .room-options .vrow b{width:100%}
+ .vy #choice[data-booking-view=tour] .room-options .vrow img{flex:1 0 100%}
+ .vy #choice[data-booking-view=tour] #rooms{font-size:1.42em}
+ .vy #choice[data-booking-view=tour] .room-options .vpic{height:4.6vw}
+ .vy .vresults[data-results=hotel] .fare img{height:6.95vw}
+ .vy .vresults[data-results=hotel] .fare{margin-bottom:.4em;font-size:.94em}
+ .vy .vresults[data-results=hotel] .fare .perks{font-size:.86em}
+ .vy .vpano:has(+main [data-bali]) .vcopy{padding-top:1.1em}
+ .vy .vpano:has(+main [data-bali]) .vcopy small{display:none}
+ .vy .vpano:has(+main [data-bali]){padding-bottom:4vw}
+}
+.login-perks{display:flex;justify-content:space-around;gap:.55em;padding:1.2em .5em;background:#dff5fb;border-radius:1em;font-size:.89em;font-weight:800;margin-top:1.5em}
+.login-perks span{display:flex;gap:.35em;align-items:center}
+.vy #check{gap:.54em}
+.vy #check hr{margin:0}
+.vy #check label{padding:.37em}
+.vy #status{margin-top:1em}
+.vy #info .vbox .vbox .glyph{float:left;margin-right:.35em;width:2em;height:2em}
+.vy #info .vbox .vbox:first-child .glyph{color:#ef6998}
+.vy #info .vbox .vbox:nth-child(2) .glyph{color:#ffac00}
+.vy #info .vbox .vbox:nth-child(3) .glyph{color:#ff6512}
+.vy #info .vbox .vbox:last-child .glyph{color:#0585db}
+@media(min-width:761px){
+ .vy .vauth .vcopy{width:41%}
+ .vy .vauth .vbox{padding:2.6vw 3.5vw}
+ .vy .vauth{padding:6.2vw 0 4vw;min-height:54vw}
+ .vy .vauth+main{display:none}
+ .vy[data-screen=holidays] #Itinerary .vsteps img{width:30%;height:5.4vw}
+ .vy[data-screen=holidays] #Itinerary summary{padding:.32em 0;border-bottom:1px solid #cfdfef}
+ .vy #Transport .vphoto,.vy #Hotels .vphoto{aspect-ratio:2.2}
+ .vy[data-screen=my-trips] .vphoto{aspect-ratio:2.45}
+ .vy[data-screen=my-trips] .vbanner{min-height:9vw;padding:1.2em 2em}
+ .vy[data-screen=my-trips] .vbanner h2{margin:0 0 .3em}
+ .vy[data-screen=confirmation] #trip>.vbox{padding-block:.7em}
+ .vy[data-screen=country] #overview .vbanner{min-height:20vw}
+ .vy[data-screen=offers] [data-section],.vy[data-screen=premium] [data-section]{gap:.6em;overflow:hidden;padding:.86em}
+ .vy :is([data-section],[data-feature]) .vbtn{padding:.65em 1.2em}
+ .vy[data-screen=premium] [data-section] .vpic,.vy[data-screen=offers] [data-section] .vpic{margin:-.86em -.86em 0;width:calc(100% + 1.72em);max-width:none}
+ .vy[data-screen=experiences] [data-product] .vpic{height:9vw}
+ .vy[data-screen=experiences] [data-feature] img{height:23vw}
+ .vy[data-screen=countries] #az{max-height:20vw!important}
+ .vy[data-screen=countries] .vphoto{aspect-ratio:1.51}
+ .vy[data-screen=countries] .vpano{min-height:36vw}
+ .vy[data-screen=countries] .vpano+main>.vtabs:first-child{margin-top:-6vw;padding:1.3vw;background:#0025487a;backdrop-filter:blur(14px);color:white;border:1px solid #ffffff5e}
+}
+.vy .vcraft:not(.hero-jet),.vy .hero-jet:fullscreen{background:#5275a1 url(/images/travel/cumulus.jpg) var(--drift,50%) center/auto 145%}
+.vcraft .jet-tip{border:1px solid #e6e6e6;box-shadow:0 12px 35px #19233661;padding:11px 16px;border-radius:12px}
+.vcraft .jet-tip strong{color:#12223a;font-size:18px;letter-spacing:-.04em}
+.vcraft .jet-tip span{font-size:11px;color:#00874d}
+.vcraft .jet-tip span:before{content:'';width:6px;height:6px;border-radius:50%;display:inline-block;background:#23ca72;margin-right:5px}
+.vcraft .jet-classes{background:#1f1711bf}
+.vcraft:fullscreen .jet-classes{top:90px}
+.vcraft:fullscreen output{font-size:15px;padding:.78em 2em;left:50%;right:auto;transform:translateX(-50%);top:32px;letter-spacing:.04em;background:#21190ed1}
+.vcraft:fullscreen output:before{content:'INDIYATRA   /   ';font-size:.7em;color:#ffbd73;letter-spacing:.22em}
+.vcraft:fullscreen .jet-tip{padding:15px 24px;border-radius:16px}
+.vcraft:fullscreen .jet-tip strong{font-size:26px}
+.vcraft:fullscreen .jet-tip span{font-size:14px}
+@media(min-aspect-ratio:2/1){.vy .vcraft:fullscreen{background-size:cover}}
+@media(max-width:650px){.vcraft:fullscreen output{left:12px;top:10px;font-size:11px;padding:.6em;transform:none}.vcraft:fullscreen output:before{content:''}.vcraft:fullscreen .jet-classes{top:55px;font-size:12px}}
+
+/* Destination maps, plan selectors and cards */
+.vy .vcraft:not(.hero-jet),.vy .hero-jet:fullscreen{background-blend-mode:normal}
+.vpin img{display:inline-block;vertical-align:middle;width:3.7em;height:2.65em;object-fit:cover;border-radius:.55em;margin-right:.6em}
+.vpin:has(img){border-radius:.75em;padding:.16em .8em .16em .16em;box-shadow:0 3px 10px #001e3a70}
+.vpin:has(img):before{display:none}
+.vy .current-plan{background:#00839a;color:white;border-radius:.6em;padding:.5em}
+.vy #activities .vtiles:nth-child(1) .glyph,.vy #activities .vtiles:nth-child(4) .glyph{color:#ff6400}
+.vy #activities .vtiles:nth-child(2) .glyph{color:#ec5995}
+.vy #activities .vtiles:nth-child(3) .glyph{color:#e8264b}
+.vy #activities .vtiles:nth-child(5) .glyph{color:#008ce6}
+.vy [data-region]{flex:1;display:grid;justify-items:center;align-content:center;gap:.45em;white-space:normal;min-height:6.3em;border:1px solid #ffffff61;border-radius:1.3em;background:#bde5ff24}
+.vy [data-region].vactive{background:linear-gradient(#0ab3bf,#005370)}
+.vy [data-region] .glyph{width:2.1em;height:2.1em}
+.vy .holiday-strip .vphoto{background:white;color:#071838;border:1px solid #d5e4ec}
+.vy .holiday-strip .vphoto img{height:60%}
+.vy .holiday-strip .vphoto span{background:#f7fbff;padding:1em 2.3em 1em 1em;min-height:40%}
+.vy .holiday-strip .vphoto b{font-size:1.22em;margin-bottom:.25em}
+.vy .flexible form{color:#091737;text-shadow:none;max-width:20em;margin-top:1em}
+.vy .flexible form input{margin-block:.55em}
+.vy .seat-extras label{font-size:.95em;gap:.5em}
+.vy .seat-extras label:has(:checked){border-color:#00889b;background:#d6f8f6}
+@media(min-width:961px){
+ .vy :is(.vcountry,#cityplan) form:has(.current-plan) .vrow{gap:.32em;font-size:.87em}
+ .vy [data-country=india]+main #days .vsteps details{margin:.42em 0}
+ .vy [data-country=india]+main #days .vsteps img{height:3.55em}
+ .vy [data-country=india]+main #info .vbox{padding:.68em}
+ .vy [data-country=switzerland]+main #info{display:flex;flex-wrap:wrap}
+ .vy [data-country=switzerland]+main #info>*{flex:1;min-height:10vw}
+ .vy[data-screen=countries] .vpano{min-height:42vw}
+ .vy[data-screen=countries] .vpano+main>.vtabs:first-child{background:none;border:0;box-shadow:none;backdrop-filter:none;gap:1em;padding-inline:0}
+ .vy [data-region]{backdrop-filter:blur(12px);text-shadow:0 1px 4px #052644}
+ .vy .flexible{min-height:17vw;display:grid;grid-template-columns:42% 26%;align-content:center;justify-items:start}
+ .vy .flexible form{grid-column:2;grid-row:1/3;margin:0}
+ .vy .flexible h2{margin:.5em 0}
+ .vy[data-screen=offers] .vpano{min-height:36vw}
+ .vy[data-screen=offers] .vbanner{min-height:19vw}
+ .vy[data-screen=offers] [data-section] img{height:11.5vw}
+ .vy :is(#choice,#checkout) h2{margin-block:.52em}
+ .vy #choice[data-booking-view=seats] .fare-options label{padding:.85em}
+ .vy #choice[data-booking-view=seats] .fare-options hr,.vy #choice[data-booking-view=seats] .fare-options .glyph{display:none}
+ .vy #choice[data-booking-view=seats] .fare-options label{padding:14px}
+ .vy #choice[data-booking-view=seats] .fare-options h3{font-size:15px;display:inline-block;margin:0}
+ .vy #choice[data-booking-view=seats] .vphoto{aspect-ratio:2.4}
+ .vy #choice[data-booking-view=seats] .vphoto span{padding-top:1em}
+ .vy #choice .vbox.vstack,.vy #choice aside{gap:.45em}
+ .vy #choice aside hr{margin-block:.35em}
+ .vy .vpano:has(+main #choice[data-booking-view=seats]){padding:7vw 0 4.5vw;min-height:20vw}
+ .vy main:has(#choice[data-type=flight],#checkout) .trust:last-child{margin:0}
+ .vy:has(main [data-bali],#choice[data-booking-view=tour]) .vfoot{font-size:.8vw;padding:.6vw 0}
+ .vy main:has([data-bali],#choice[data-booking-view=tour]) .trust{font-size:.85em}
+ .vy .vresults[data-results=train] .fare img{height:5vw;width:10vw}
+ .vy .vresults[data-results=train] .fare{padding:.42em}
+ .vy .vresults[data-results=train] .fare p{margin:.18em 0}
+ .vy .vresults[data-results=train] .fare h3{margin:.25em 0}
+ .vy .vresults[data-results=bus] .fare img{height:12vw}
+ .vy .vpano:has(+main [data-results=bus]){min-height:37vw}
+}
+@media(max-width:960px){
+ .vy .vpin img{display:none}
+ .vy .holiday-strip .vphoto{aspect-ratio:1}
+ .vy [data-region]{min-width:7em}
+}
+
+.vy .vpano.moving{--bg:url('/images/travel/ladakh.jpg')!important}
+.vy .vpano.moving:has([data-ground=train]){--bg:url('/images/travel/matterhorn.jpg')!important}
+.vy .vpano:has(.ground-stage){position:relative;overflow:hidden}
+.ground-stage{position:absolute;inset:10% 0 0 33%;mask-image:linear-gradient(90deg,transparent,black 28%);touch-action:pan-y}
+.ground-stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.ground-stage canvas:active{cursor:grabbing}
+.ground-tools,.stay-scenes{display:flex;align-items:center;gap:.55em}
+.ground-tools{position:absolute;bottom:15%;right:7%}
+.ground-tools button,.stay-scenes button{border:1px solid #fff8;border-radius:2em;padding:.6em 1em;color:white;background:#00284a99;backdrop-filter:blur(14px)}
+.ground-tools button:hover,.stay-scenes button[aria-pressed=true]{background:#008899}
+.stay-scenes{align-self:end;margin-bottom:.5em}
+.vy .vpano:has(.ground-stage) .vcopy{position:relative;z-index:1}
+.vy .vpano:has(.stay-scenes){min-height:35vw}
+.vy .vpano[data-scenery=cumulus]{background-image:linear-gradient(90deg,#002649eb,#01396380 36%,transparent 76%),var(--bg)}
+.vy .vpano:has(.jet-stage){padding-block:6vw 5vw}
+.vy .hero-jet:not(:fullscreen) .flight-tools button,.vy .ground-tools .glyph{color:white}
+.vy .vpano .jet-stage .hero-jet{min-height:19vw}
+.vy .vpano[data-scenery=atlas]{background-size:100% 100%}
+.vy .vfoot{background-image:linear-gradient(90deg,#002b58ed,#00245066 40%,#002552ad),linear-gradient(transparent,#00244bec),var(--bg)}
+.vy .airline .airlogo{border-radius:.65em;color:white;background:#c52924;padding:.5em}
+.vy .airline:nth-of-type(2) .airlogo{background:#193499}
+.vy .airline:nth-of-type(3) .airlogo{background:#10396d;color:#ffc051}
+@media(max-width:760px){
+ .vy .vpano:has(.ground-stage){padding-bottom:2em}
+ .vy .vpano:has(.ground-stage) .vwrap{display:block}
+ .ground-stage{position:relative;inset:auto;height:56vw;width:112%;margin-inline:-6%;mask-image:none}
+ .ground-tools{bottom:6%}
+ .vy .vpano[data-scenery=atlas]{background-size:cover}
+ .vy .vpano:has(.jet-stage){padding-top:90px;padding-bottom:3.5em}
+ .vy .vpano .jet-stage .hero-jet{min-height:240px}
+ .stay-scenes{flex-wrap:wrap}
+}
+.vy [data-scenery=cumulus]:has(.jet-stage){background-size:cover,125% auto;background-position:center,var(--sky-x,50%) center}
+.vy .vcraft .jet-tip{grid-template-columns:auto auto;column-gap:1.1em;row-gap:1px;text-shadow:none}
+.vy .vcraft .jet-tip small{display:block;grid-column:1/-1;text-transform:uppercase;font-size:9px;letter-spacing:.13em;color:#6e7480}
+.vy .vcraft .jet-tip b{grid-row:2/4;grid-column:2;align-self:center;color:#ed6600;font-size:1.28em}
+.vy .vcraft .jet-tip[data-status=booked] span{color:#c3292a}
+.vy .vcraft .jet-tip[data-status=booked] span:before{background:#dc3632}
+.vy .vcraft .flight-tools .glyph,.vy .ground-tools .glyph{color:white}
+.vy .vcraft:fullscreen .jet-classes{top:auto;bottom:73px}
+.vy .vcraft:fullscreen .jet-tip b{font-size:2em}
+.vy .vcraft:fullscreen .jet-tip small{font-size:11px}
+@media(max-width:760px){.vy [data-scenery=cumulus]:has(.jet-stage){background-size:cover,auto 100%}}
+
+.vy .coach-preview{display:grid;grid-template-columns:1.7fr 1fr 1fr;margin-top:1em;gap:1.3em;align-items:center}
+.vy .coach-preview .vpic{height:18vw;min-height:200px}
+.vy .coach-preview [aria-pressed=true]{background:#007886;box-shadow:0 0 12px cyan}
+.vy .trip-times{display:flex;gap:1.4em;align-items:center;margin-block:.4em}
+.vy .trip-times b{display:block;font-size:1.3em}
+.vy #amenities.vsplit{--cols:1fr 1fr;align-items:stretch}
+.vy #amenities .glyph{color:#008292}
+.vy .hotel-photos [aria-pressed=true] img{outline:3px solid #029aa7;outline-offset:-3px}
+.vy .hotel-photos [aria-pressed=true]{font-weight:800}
+.vy .vroom .glyph{color:white}
+.vy .room-options .glyph{color:#008899;width:1.25em}
+.vy .vguide .vphoto span{padding-right:2em}
+.vy .vguide .vphoto:after{right:.4em;bottom:.75em}
+.vy .vguide .vphoto b{margin-bottom:.2em}
+@media(min-width:961px){
+ .vy #choice[data-booking-view=hotel] .hotel-photos{display:grid;grid-template-columns:3fr 1fr}
+ .vy #choice[data-booking-view=hotel] .hotel-photos .vroom{height:100%}
+ .vy #choice[data-booking-view=hotel] .hotel-photos>.vgrid{grid-template-columns:1fr;gap:.25em}
+ .vy #choice[data-booking-view=hotel] .hotel-photos button[data-roompic]{position:relative;font-size:0}
+ .vy #choice[data-booking-view=hotel] .hotel-photos button[data-roompic] img{border-radius:10px}
+ .vy .vresults[data-results=train] .fare:not(.airline) img{height:5.2vw}
+ .vy .vresults[data-results=train] .fare>div:first-of-type{display:grid;grid-template-columns:1fr 1.3fr;align-items:center}
+ .vy .vresults[data-results=train] .trip-times{grid-area:1/2/3/3}
+ .vy .vresults[data-results=train] .fare>div:last-child{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:.5em}
+ .vy .vresults[data-results=train] .fare>div:last-child button{position:absolute;right:1em;top:.4em}
+ .vy .vresults[data-results=train] .fare{position:relative}
+ .vy .vresults[data-results=train] .fare>div:last-child .button{grid-area:1/2/3/3}
+ .vy .vresults[data-results=train] .fare>div:last-child br{display:none}
+ .vy .vresults[data-results=train] .fare .button{margin-right:1em}
+ .vy .vresults[data-results=bus] .trip-times{justify-content:space-between}
+ .vy .vresults[data-results=bus] .fare:not(.airline) img{height:12vw;width:22%}
+}
+@media(max-width:960px){
+ .vy .coach-preview{grid-template-columns:1fr}
+ .vy .trip-times{gap:.65em}
+}
+
+.vy .fare-info{padding-block:1em;border-block:1px solid #c7e0e9;gap:1.25em;margin-block:1em}
+.vy .fare-info .glyph{color:teal;margin-right:.6em}
+.vy #choice[data-booking-view=seats] .fare-options label{display:flex;align-items:center;justify-content:space-between;gap:.45em;flex-wrap:wrap}
+.vy .seat-extras label{display:flex;align-items:center;justify-content:space-between}
+.vy .seat-extras input{width:1.2em;height:1.2em;accent-color:teal}
+.vy .coach-preview .vbox{min-width:0}
+.vy .coach-preview .vbtn{white-space:normal;text-align:center}
+@media(min-width:961px){
+ .vy #choice[data-type=hotel] aside .itinerary-line label:nth-of-type(1),.vy #choice[data-type=hotel] aside .itinerary-line label:nth-of-type(2){grid-column:auto;min-width:0}
+ .vy #choice[data-type=hotel] aside .itinerary-line input{font-size:clamp(10px,1vw,14px);min-width:0}
+ .vy #choice[data-type=hotel]>.vsplit{grid-template-columns:minmax(0,2.5fr) minmax(280px,1fr);align-items:stretch}
+ .vy #choice[data-booking-view=tour]>.vsplit{grid-template-columns:minmax(0,3fr) minmax(300px,1fr)}
+ .vy #choice[data-type=hotel] aside .itinerary-line{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vy #choice[data-type=hotel] aside :is(hr,[data-seat]:empty){display:none}
+ .vy #choice[data-type=hotel] aside .itinerary-line label{margin:0}
+ .vy #choice[data-type=hotel] aside .itinerary-line select{padding:.35em}
+ .vy #choice[data-type=hotel] aside{font-size:.94em}
+ .vy #choice[data-type=hotel] .hotel-photos>.vgrid button img{height:100%!important;max-height:6.7vw}
+ .vy #choice[data-booking-view=hotel] .hotel-photos .vroom{min-height:28vw}
+ .vy .vresults[data-results=train] .fare>div:last-child .button{margin-right:2em}
+ .vy .vresults[data-results=train] .fare>div:last-child [data-heart]{right:.25em;top:50%;transform:translateY(-50%)}
+ .vy .coach-preview{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);font-size:.94em}
+ .vy .coach-preview .vpic{height:16vw}
+ .vy .vpano:has(+main [data-results=train]){min-height:24vw}
+}
+.vy .vcraft.expanded{position:fixed;inset:0;height:100dvh;width:100vw;z-index:999;border-radius:0;background-size:cover}
+.vy .vcraft .jet-tip:not([hidden]){animation:jet-hint .16s ease-out}
+@keyframes jet-hint{from{opacity:.1;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.vy .vcraft .jet-tip:not([hidden]){animation:none}}
+
+/* Glass navigation and service controls */
+.vy .brand-plane{height:1.48em;width:1.48em;filter:drop-shadow(0 3px 5px #002d5380)}
+.vy .vlogo{gap:.26em;letter-spacing:-.035em}
+.vy .vbar{background:linear-gradient(170deg,#3f95b95c,#04285180 52%,#76bdd548);border-color:#d5faff82;backdrop-filter:blur(19px) saturate(135%)}
+.vy .vbar [aria-label=Updates]{position:relative}
+.vy .vbar [aria-label=Updates]::after{content:"";position:absolute;background:#ff8a00;border:1px solid #fff7;top:-.2em;right:-.2em;width:.66em;height:.66em;border-radius:50%}
+.vy .vbar :is(summary,a):focus-visible{outline:2px solid #1ce6ed;outline-offset:3px}
+.vy .vfoot{line-height:1.28}
+.vy .vfoot form small{display:block;margin:.15em 0 .55em}
+.vy .vfoot form .glyph{color:white;margin-right:.25em}
+.vy .vfoot form button .glyph{margin:0}
+.vy .vfoot a:hover{text-decoration:underline}
+.vy .vfoot .legal{margin-right:3vw}
+.vy .ground-stage:fullscreen{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;mask-image:none;background:linear-gradient(#03265722,#102e4f55),var(--bg) center/cover}
+.ground-stage:fullscreen .ground-tools{right:50%;transform:translateX(50%);bottom:5%;white-space:nowrap}
+.vy .other-ride{padding:.6em 1em;margin:.6em 0;flex-wrap:wrap}
+.other-ride img.vpic{width:7em;height:4em}
+.vy .other-ride .vbtn{background:linear-gradient(#ff9626,#ef4800)}
+.vy .vbeds{padding:.65em .5em;border:3px double #80a7bf;border-radius:1em;background:linear-gradient(90deg,#c9deee,#fff 12%,#fff 88%,#c9deee);box-shadow:inset 0 1px 6px #00275636}
+.vy .vbeds input:disabled+span{background:#ffd6d9;color:#763238;border-color:#efc1c1}
+.vy .vbeds span{font-weight:800;padding:.68em 0}
+.vy #choice:is([data-type=train],[data-type=bus]) [data-seat]{padding:.8em;background:#e0f8fb;border-radius:.6em}
+.vy .vresults .fare img{object-fit:cover}
+.vy .filters input[type=range]{accent-color:#008897}
+.vy .vresults .fare .button{white-space:nowrap}
+.vy #names>.vbox:has([name="traveller_names[]"]) h3{background:linear-gradient(100deg,#f5fcff,#dff3f7);padding:.65em 1em;margin:-.8em -.8em .75em;border-radius:.7em .7em 0 0}
+@media(min-width:961px){
+ .vy .vpano:has(+main #checkout){min-height:0;padding:7vw 0 4vw}
+ .vy .vpano:has(+main #checkout) .vcopy{width:72%;max-width:none}
+ .vy .vpano:has(+main #checkout) h1{font-size:3.25vw}
+ .vy #checkout{font-size:clamp(13px,1.08vw,16px);--pad:1vw;--gap:.9vw}
+ .vy .vpano:has(+main #choice:is([data-type=train],[data-type=bus],[data-type=flight])){padding:6.5vw 0 5vw;min-height:0}
+ .vy #choice>.itinerary-line{padding:.55em 1.2em}
+ .vy #choice>.itinerary-line label{display:flex;align-items:center;gap:.5em}
+ .vy #choice>.itinerary-line :is(input,select){width:auto;margin:0}
+ .vy .vresults[data-results=flight] .fare.airline{padding:1em 1.2em;margin-bottom:.78em}
+ .vy .vresults[data-results=flight] .fare :is(h3,p){margin:.25em 0}
+ .vy .vpano:has(+main [data-results=flight]){min-height:0;padding:6.7vw 0 5vw}
+ .vy .vpano:has(+main [data-results=train]) .vcopy{width:48%;max-width:none}
+ .vy .vpano:has(+main [data-results=train]) h1{font-size:3.23vw}
+ .vy .vpano:has(+main [data-results=bus]){padding:7vw 0 6vw}
+ .vy main:has([data-bali]) .vtabs:has([data-list]){background:none;box-shadow:none;border:none;margin:.3em 0 0;justify-content:flex-end;gap:.25em;font-size:.86em}
+ .vy main:has([data-bali]) .vtabs:has([data-list]) button{flex:0 0 auto;padding:.24em .8em;border:1px solid #99ccd7}
+ .vy main:has([data-bali]) .journey-list h2{margin-bottom:.15em}
+ .vy .vresults[data-results=hotel] .fare:not(.airline) img{height:6.35vw;border-radius:.7em}
+ .vy .vresults[data-results=hotel] .fare>div:last-child{font-size:.92em;padding:0}
+ .vy .vresults[data-results=hotel] .fare h3{margin:0}
+ .vy .vresults[data-results=hotel] .fare .button{padding:.33em 1em}
+ .vy .vresults[data-results=hotel] .stay-map{height:36vw}
+ .vy .vpano:has(+main [data-bali]){padding:4.4vw 0 3.35vw}
+ .vy .vpano:has(+main [data-bali]) .vcopy{padding-top:0}
+ .vy main:has([data-bali],#choice[data-booking-view=tour]) .trust{margin:0;padding:.2em 0}
+ .vy #choice[data-booking-view=tour] aside{gap:.28em;padding:1em}
+ .vy #choice[data-booking-view=tour] aside .itinerary-line{padding:.5em;gap:.28em}
+ .vy #choice[data-booking-view=tour] aside h2{margin:0}
+ .vy #choice[data-booking-view=tour] .room-options .vrow{gap:.28em}
+ .vy #choice[data-booking-view=tour] .room-options .vbox{padding:.45em}
+ .vy .vpano:has(+main #choice[data-booking-view=tour]){padding:5vw 0 3.5vw;min-height:0}
+}
+.sleeper-scene{position:relative;overflow:hidden;height:max(23vw,220px);border-radius:1em;background:#112438}
+.sleeper-scene canvas{display:block;height:100%;width:100%;cursor:pointer}
+.sleeper-scene :is(output,div){position:absolute;left:50%;transform:translateX(-50%);color:white;background:#00243ccb;border-radius:3em;white-space:nowrap}
+.sleeper-scene output{top:1em;padding:.44em 1em;pointer-events:none}
+.sleeper-scene div{bottom:.75em;display:flex}
+.sleeper-scene button{padding:.58em 1em;border-radius:3em}
+.sleeper-scene button:hover{background:#008391}
+.vy .sleeper-scene .glyph{color:white}
+.vcountry .nation{display:flex;gap:.5em;align-items:center;font-weight:800;font-size:1.46em;margin-top:.75em}
+.nation>span{display:grid;place-items:center;width:1.65em;height:1.04em;border-radius:.16em;box-shadow:0 2px 8px #01294244;background:radial-gradient(circle,#c90028 30%,white 32%)}
+[data-country=india] .nation>span{background:linear-gradient(#ff9820 33%,white 33% 67%,#07834a 67%)}
+[data-country=india] .nation>span:before{content:'';width:.3em;height:.3em;border-radius:50%;border:1px solid #213a76;background:repeating-conic-gradient(#213a76 0deg 8deg,white 8deg 16deg)}
+[data-country=indonesia] .nation>span{background:linear-gradient(#e42129 50%,white 50%)}
+[data-country=france] .nation>span{background:linear-gradient(90deg,#143677 33%,white 33% 67%,#e51026 67%)}
+[data-country=switzerland] .nation>span{background:linear-gradient(white,white) center/.72em .23em no-repeat,linear-gradient(white,white) center/.23em .72em no-repeat,#f20f17}
+.vy .vcountry .nation-icons{gap:.35em;justify-content:space-between;flex-wrap:wrap;margin-top:1.1em}
+.nation-icons span{display:grid;justify-items:center;gap:.38em;font-size:.88em}
+.nation-icons .glyph{width:3em;height:3em;padding:.55em;border:1px solid #ffffff52;border-radius:50%;background:#02345658;box-shadow:inset 0 0 12px #d2faff38,0 3px 8px #00152c33}
+@media(min-width:961px){
+ .vy .vcountry .vcopy>small{letter-spacing:.08em;font-size:.92em}
+ .vy .vcountry .vcopy h1{letter-spacing:-.05em}
+ .vy .vcountry .vcopy p{font-size:1.045em}
+ .vy .vpano:has(+main [data-results=flight]) .jet-stage .hero-jet:not(:fullscreen,.expanded){height:18vw;min-height:180px}
+ .vy .vresults[data-results=flight] .fare.airline{padding:.6em .85em}
+ .vy .vresults[data-results=flight] .fare.airline>div:last-child{font-size:.92em}
+ .vy .vresults[data-results=flight] .fare.airline .button{margin:.25em 0;padding:.48em 1em}
+ .vy .vresults[data-results=flight] .fare.airline .perks{font-size:.86em;padding:.42em 0}
+ .vy .vresults[data-results=flight] .fare.airline .schedule{padding:.35em 0}
+ .vy .vpano:has(+main [data-results=flight]){padding:6.25vw 0 5vw}
+}

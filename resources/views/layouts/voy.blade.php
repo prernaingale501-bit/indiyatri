@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@yield('title',ucfirst(request()->segment(1)?:'Discover the World')) · IndiYatra</title>@vite(['resources/css/app.css','resources/js/app.js'])</head>
+@php($immersive=isset($scene))
+<body data-screen="{{ $mode??request()->segment(1)??'home' }}" @class(['vy'=>!$immersive])>
+@if($immersive)<div class="vy">@endif
+<header class="vbar"><a class="vlogo" href="/"><svg class="brand-plane" viewBox="0 0 40 40" aria-hidden="true"><path fill="#02ced6" d="M3 13Q1 9 7 8L34 2Q40 1 38 7L30 35Q28 41 23 36L17 29Q10 36 9 28Z"/><path fill="white" d="M4 15 35 6 17 21 13 29 12 20Z"/><path fill="#bff9fc" d="M16 21 35 6 25 32Z"/></svg>IndiYatra</a>
+<details><summary><x-glyph name="Globe"/> Explore</summary><div>
+@foreach(['countries'=>'Countries Directory','world'=>'Global Explorer','explore'=>'Globe View','country/japan'=>'Japan','tokyo'=>'Tokyo','destinations/japan'=>'Japan in 3D','destinations/japan?view=island'=>'Island Explorer','destinations/japan?view=heritage'=>'Culture in 3D','destinations/japan?view=itinerary'=>'Japan Itinerary','destinations/japan?view=discover'=>'Discover Japan','experiences'=>'Experiences','premium'=>'Premium Journeys','visa'=>'Visa Assistance','offers'=>'Offers','my-trips'=>'My Trips','planner'=>'Trip Planner','my-trips#alerts'=>'Trip Updates','support'=>'Help Centre'] as $url=>$label)<a href="/{{ $url }}"><x-glyph :name="['Globe','Orbit','Map','MapPin','Building2','Box','Waves','Landmark','CalendarDays','Mountain','Compass','Palmtree','FileText','Ticket','Luggage','Sparkles','Bell','Headphones'][$loop->index]"/>{{ $label }}</a>@endforeach</div></details>
+<details><summary>Book <x-glyph name="ChevronDown"/></summary><div>@foreach(['flights','hotels','trains','buses','holidays/japan','experiences','premium','search?type=transfer'] as $url)<a href="/{{ $url }}"><x-glyph :name="['Plane','Hotel','TrainFront','Bus','Palmtree','Compass','Luggage','Car'][$loop->index]"/>{{ ucfirst(explode('/',$url)[0]==='holidays'?'holidays':(str_contains($url,'?')?'transfers':$url)) }}</a>@endforeach</div></details>
+<a href="/planner"><x-glyph name="Sparkles"/>Trip Planner</a><a href="/holidays/japan"><x-glyph name="Umbrella"/>Holidays</a><a href="/offers"><x-glyph name="Tag"/>Offers</a><a href="/my-trips"><x-glyph name="BriefcaseBusiness"/>My Trips</a>
+<a href="/countries#lookup" data-lookup aria-label="Search"><x-glyph name="Search"/></a><a href="/my-trips#alerts" aria-label="Updates"><x-glyph name="Bell"/></a>
+<a href="/account" aria-label="Account"><img src="/images/travel/avatar.jpg" alt="Account"></a></header>
+@if(session('status')||session('success')||$errors->any())<button class="vflash" onclick="this.remove()">{{ session('status')??session('success')??$errors->first() }} ×</button>@endif
+@if($immersive)</div><main class="journey">@yield('content')</main><div class="vy"><div class="vwrap">
+@else
+@yield('hero')
+<main class="vwrap">@yield('content')
+@endif
+<div class="vtabs trust">@foreach(['CalendarDays'=>'Plan & Book Easily','CreditCard'=>'Payment Options','Headphones'=>'Travel Support','ShieldCheck'=>'Manage Bookings'] as $icon=>$label)<a href="{{ ['/#book','/support','/support','/my-trips'][$loop->index] }}"><x-glyph :name="$icon"/><span>{{ $label }}<small>{{ ['Flights, stays & more','Payment preferences','Help with your trip','Review your reservations'][$loop->index] }}</small></span></a>@endforeach</div>
+@if($immersive)</div>@else</main>@endif
+<footer class="vfoot"><div class="vwrap"><div class="vgrid" style="--n:6"><div><a class="vlogo" href="/"><svg class="brand-plane" viewBox="0 0 40 40" aria-hidden="true"><path fill="#02ced6" d="M3 13Q1 9 7 8L34 2Q40 1 38 7L30 35Q28 41 23 36L17 29Q10 36 9 28Z"/><path fill="white" d="M4 15 35 6 17 21 13 29 12 20Z"/><path fill="#bff9fc" d="M16 21 35 6 25 32Z"/></svg>IndiYatra</a>Travel the world with IndiYatra.</div>
+@foreach(['Explore'=>['countries','experiences','holidays/japan','explore'],'Book'=>['flights','hotels','trains','buses'],'Support'=>['support','my-trips','visa','account'],'More'=>['offers','premium','planner','world']] as $k=>$urls)<div><b>{{ $k }}</b>@foreach($urls as $url)<a href="/{{ $url }}">{{ str($url)->replace(['-','/'],' ')->title() }}</a>@endforeach</div>@endforeach
+<form action="/requests" method="post">@csrf<b><x-glyph name="Mail"/> Get Travel Updates</b><small>Deals, new destinations and travel tips.</small><input type="hidden" name="subject" value="Newsletter"><label class="vrow"><input name="email" type="email" required placeholder="Enter your email"><button aria-label="Subscribe"><x-glyph name="ArrowRight"/></button></label></form></div>
+<hr><span class="legal">© {{ date('Y') }} IndiYatra. All rights reserved.</span>　 Local demo · Sample availability and fares　<a href="/credits.txt">Media credits</a></div></footer>@if($immersive)</div>@endif
+<dialog id="viewer"><form method="dialog"><button aria-label="Close"><x-glyph name="X"/></button></form><div id="viewContent"></div></dialog>
+</body></html>

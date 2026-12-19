@@ -1,0 +1,1 @@
+<div class="seasons-list">@foreach(['Spring'=>'Mar – May','Summer'=>'Jun – Aug','Autumn'=>'Sep – Nov','Winter'=>'Dec – Feb'] as $season=>$months)<button data-info="{{ $season }}"><x-glyph :name="['Flower2','Sun','Leaf','Snowflake'][$loop->index]"/><b>{{ $season }}</b>{{ $months }}</button>@endforeach</div>

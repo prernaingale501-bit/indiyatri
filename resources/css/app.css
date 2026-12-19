@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import './base.css';
+@import './travel.css';
+@import './interactions.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-700.css';
+@import '@fontsource/manrope/latin-800.css';
+@import './journey.css';
+@import './voy.css';

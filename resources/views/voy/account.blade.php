@@ -1,0 +1,14 @@
+@extends('layouts.voy')
+@section('hero')
+<x-pano title="Your IndiYatra Account" tag="My Account" photo="swiss" desc="Manage your profile, travellers, preferences, and account settings."/>
+@endsection
+@section('content')
+<div class="vsplit" style="--cols:1fr 3.55fr">
+<div class="vbox vstack">@foreach(['UserRound'=>'Personal Details','Users'=>'Saved Travellers','Mountain'=>'Travel Preferences','Heart'=>'Saved Destinations','Bell'=>'Communication Settings','ShieldCheck'=>'Security & Privacy'] as $icon=>$label)<a href="#part{{ $loop->index }}"><x-glyph :name="$icon"/>　{{ $label }}</a><hr>@endforeach<form method="post" action="/logout">@csrf<button class="vbtn">Sign out →</button></form></div>
+<div class="vstack" data-profile="{{ auth()->id() }}"><div class="vbox vrow" id="part0"><img src="/images/travel/avatar.jpg" alt="" style="width:6em;height:6em;object-fit:cover;border-radius:50%"><div><h2>{{ auth()->user()->name }}</h2>{{ auth()->user()->email }}</div><a class="vbtn pale" href="#part5">Edit Profile →</a></div>
+<section class="vbox" id="part1"><h2>Saved Travellers</h2><div id="members" class="vgrid"></div><form id="member" class="vrow"><input name="person" maxlength="100" required placeholder="Traveller name"><button class="vbtn">Add Traveller</button></form></section>
+<section class="vbox" id="part2"><h2>Travel Preferences</h2><div class="vgrid">@foreach(['Travel Style'=>['Leisure','Business','Adventure'],'Trip Pace'=>['Balanced','Relaxed','Active'],'Stay Preference'=>['Hotel','Villa','Resort']] as $key=>$options)<label>{{ $key }}<select data-pref="{{ $key }}">@foreach($options as $opt)<option>{{ $opt }}</option>@endforeach</select></label>@endforeach</div><small>Preferences and companion names are saved on this browser.</small></section>
+<div id="part3" class="vbox"><h2>Saved Destinations</h2><div data-saved class="vgrid"></div></div>
+<div class="vgrid" style="--n:2"><section class="vbox vstack" id="part4"><h2>Communication Settings</h2>@foreach(['Travel updates','Offers & deals','Travel inspiration'] as $label)<label><input type="checkbox" data-pref="{{ $label }}">　{{ $label }}</label><hr>@endforeach<small>Local preferences only. Email delivery is disabled.</small></section>
+<form class="vbox vstack" action="/account" id="part5" method="post">@csrf @method('PATCH')<h2>Security & Privacy</h2><label>Name<input required name="name" value="{{ auth()->user()->name }}"></label><label>Email<input name="email" type="email" required value="{{ auth()->user()->email }}"></label><label>Current password<input required type="password" name="current_password"></label><label>New password (optional)<input type="password" name="password" minlength="8"></label><label>Repeat new password<input type="password" name="password_confirmation"></label><button class="vbtn">Save Profile</button></form></div></div></div>
+@endsection
